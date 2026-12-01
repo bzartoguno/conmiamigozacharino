@@ -1,0 +1,20 @@
+.shop-search { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; justify-content: center; box-sizing: border-box; width: 100%; max-width: 1000px; align-self: center; margin: 20px auto; padding: 16px; border-radius: 12px; background: #17202eef; color: #fff; }
+.shop-search label { display: flex; flex: 1 1 150px; min-width: 0; flex-direction: column; gap: 6px; font-size: 14px; }
+.shop-search label:first-child { flex-grow: 2; }
+.shop-search input, .shop-search select, .shop-search button { box-sizing: border-box; min-height: 42px; max-width: 100%; padding: 8px 12px; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: #17202e; font: inherit; }
+.shop-search button { cursor: pointer; }
+.shop-search button:disabled { opacity: .5; cursor: default; }
+.shop-search p { flex-basis: 100%; margin: 0; text-align: center; }
+
+.shop-time-selector { max-width: 520px; text-align: center; }
+.shop-time-selector label:first-child { flex: 0 1 240px; }
+
+.shop-search input,
+.shop-search select,
+.shop-search button {
+  text-align: center;
+}
+
+.shop-search select {
+  text-align-last: center;
+}

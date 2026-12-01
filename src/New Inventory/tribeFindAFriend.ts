@@ -38,7 +38,7 @@ export const tribeFindAFriend: Tribe = {
     {
       name: "Amber (Kalashtar, Psychic human)",
       rarity: "Uncommon",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `Amber is a girl failure. Due to some 'family' history and her clumsy nature, she has picked up a few minor psionic abilities like telepathy and a bit of clairvoyance.
@@ -56,7 +56,7 @@ export const tribeFindAFriend: Tribe = {
     {
       name: "Jade (Teoran, Skilled Superhuman)",
       rarity: "Uncommon",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `Jade is a quiet person who prefers to stay in the background. He doesn't like to talk at all; he'll just nod or shake his head. Though he does have a knack for being in the right place at the right time to protect his charges.
@@ -74,7 +74,7 @@ export const tribeFindAFriend: Tribe = {
     {
       name: "Johnny boi (Dwarf)",
       rarity: "Uncommon",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `Johnny is an odd fellow; he likes monsters more than people. He'll ramble on for hours about any monster—how they evolved, what they eat, and how they hunt. He is a bit socially awkward but means well.
@@ -94,7 +94,7 @@ export const tribeFindAFriend: Tribe = {
     {
       name: "Kip, Mapach (Humanoid Racoon)",
       rarity: "Uncommon",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `Kip is a part-timer for Runestone Relay as one of the reporters. Always looking for a good story and hopes that joining up with an adventuring party will give him the scoop of a lifetime. Though he can get carried away when something sparkly is nearby.
@@ -112,7 +112,7 @@ export const tribeFindAFriend: Tribe = {
     {
       name: "Phil & Bill (Fairies)",
       rarity: "Uncommon",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `Phil & Bill are a duo of henchmen that used to work for Fairies of Flora but were let go due to their bumbling nature. They mean well but tend to mess things up before they get better.
@@ -132,7 +132,7 @@ export const tribeFindAFriend: Tribe = {
     {
       name: "Warlock Homes (Human)",
       rarity: "Uncommon",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `Warlock Homes is our longest resident here at Find a Friend. He's a bit of a detective type, always looking to solve mysteries and puzzles, but hasn't quite figured out how to talk to people properly.
@@ -152,7 +152,7 @@ export const tribeFindAFriend: Tribe = {
     {
       name: "Wilford, Tortle (Humanoid turtle)",
       rarity: "Uncommon",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `Wilford is one of the oldest tortles around, older than most elves really. In his waxing years he wants to pick up traveling the world again to see what's new out there before he kicks the bucket.
@@ -170,7 +170,7 @@ export const tribeFindAFriend: Tribe = {
     {
       name: "Sancho, Cyclop (One eyed giant)",
       rarity: "Uncommon",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `Sancho is a bit of a softie. Not much going on up in his big ol' head, but he means well. He really likes helping out, just that you need to explain things to him simply; otherwise he might get overwhelmed and start to cry.
@@ -188,7 +188,7 @@ export const tribeFindAFriend: Tribe = {
     {
       name: "Destry, (Half wood elf)",
       rarity: "Uncommon",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `Destry is a cowgirl on a mission; you see, when she was left out in the desert to die she found a gun made out of the horns of a demon and an angel's halo. Since then she's been on a quest to find out more about the gun and its origins. 
@@ -206,7 +206,7 @@ export const tribeFindAFriend: Tribe = {
     {
       name: "Rick Shades, (Changling)",
       rarity: "Uncommon",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `Rick is a bit of an oddball in that he grows in power with every friend he makes; the reason he isn't the strongest person is, well, because he comes on a bit strong and scares people away.
@@ -224,7 +224,7 @@ export const tribeFindAFriend: Tribe = {
     {
       name: "A. Joe [Average Joe], (Goliath)",
       rarity: "Uncommon",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `Joe is quite normal-looking; he looks a bit bland, in all honesty. Though he is filled with wanderlust, he wants to enjoy it with others at his side instead of being off on his own.
@@ -242,7 +242,7 @@ export const tribeFindAFriend: Tribe = {
     {
       name: "Murphy, (Jinx, extremely unluck human)",
       rarity: "Uncommon",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `Murphy is a bit of an optimist; things have never gone well for Murphy nor will they, because the universe hates every Jinx, including Murphy. I cannot describe the Rube Goldberg machine that comes together to kick Murphy down the stairs or comically throw a pie in his face. But through it all Murphy keeps on smiling. 

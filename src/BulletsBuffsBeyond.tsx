@@ -1,3 +1,4 @@
+import { useShopSearch } from "./useShopSearch";
 import { sortItemsForDisplay } from "./itemDisplay";
 import { useMemo } from "react";
 import styles from "./BulletsBuffsBeyond.module.css";
@@ -22,6 +23,7 @@ function calculateAdjustedPrice(item: Item, priceVariability: number): number {
 }
 
 export function BulletsBuffsBeyond({ onBack }: { onBack?: () => void }) {
+  const { filterItems, searchControls } = useShopSearch();
   const settlementType = useSettlementType();
   const displayItems: DisplayItem[] = useMemo(() => {
     return getAvailableItems(tribeBulletsBuffsBeyond.items, settlementType)
@@ -59,8 +61,9 @@ export function BulletsBuffsBeyond({ onBack }: { onBack?: () => void }) {
           insults={tribeBulletsBuffsBeyond.insults}
           shopName={tribeBulletsBuffsBeyond.name}
         />
+        {searchControls(displayItems)}
         <section className={styles.grid} aria-label="Available items">
-          {sortItemsForDisplay(displayItems).map((item) => {
+          {sortItemsForDisplay(filterItems(displayItems)).map((item) => {
             const priceText = item.priceLabel ?? `${(item.finalPrice ?? item.price).toLocaleString()} Gold`;
 
             return (

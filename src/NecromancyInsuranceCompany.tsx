@@ -1,3 +1,4 @@
+import { useShopSearch } from "./useShopSearch";
 import { sortItemsForDisplay } from "./itemDisplay";
 import { useMemo } from "react";
 import styles from "./NecromancyInsuranceCompany.module.css";
@@ -21,6 +22,7 @@ function calculateAdjustedPrice(item: Item, priceVariability: number): number {
 }
 
 export function NecromancyInsuranceCompany({ onBack }: { onBack?: () => void }) {
+  const { filterItems, searchControls } = useShopSearch();
   const settlementType = useSettlementType();
   const displayItems: DisplayItem[] = useMemo(() => {
     return getAvailableItems(tribeNecromancyInsuranceCompany.items, settlementType)
@@ -52,8 +54,9 @@ export function NecromancyInsuranceCompany({ onBack }: { onBack?: () => void }) 
           insults={tribeNecromancyInsuranceCompany.insults}
           shopName={tribeNecromancyInsuranceCompany.name}
         />
+        {searchControls(displayItems)}
         <section className={styles.grid} aria-label="Available items">
-          {sortItemsForDisplay(displayItems).map((item) => (
+          {sortItemsForDisplay(filterItems(displayItems)).map((item) => (
             <article key={item.name} className={styles.card} data-item-rarity={item.rarity ?? "Common"}>
               <h2 className={styles.cardTitle}>{item.name}</h2>
               <p className="item-card-detail"><strong>Rarity:</strong> {item.rarity ?? "Common"}</p>

@@ -19,7 +19,7 @@ export const tribeMichaelsMount: Tribe & { items: MichaelsMountItem[] } = {
     {
       name: "Dolphin Delighter",
       rarity: "Uncommon",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `
@@ -51,7 +51,7 @@ export const tribeMichaelsMount: Tribe & { items: MichaelsMountItem[] } = {
     {
       name: "War horse",
       rarity: "Uncommon",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `
@@ -83,7 +83,7 @@ export const tribeMichaelsMount: Tribe & { items: MichaelsMountItem[] } = {
     {
       name: "Velociraptor",
       rarity: "Uncommon",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `
@@ -115,7 +115,7 @@ export const tribeMichaelsMount: Tribe & { items: MichaelsMountItem[] } = {
     {
       name: "Baby Purple Worm",
       rarity: "Uncommon",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `
@@ -147,7 +147,7 @@ export const tribeMichaelsMount: Tribe & { items: MichaelsMountItem[] } = {
     {
       name: "Woolly Mammoth",
       rarity: "Rare",
-      itemType: "Weapon",
+      itemType: "Companion",
       attunment: false,
       price: 1000,
       description: `
@@ -179,7 +179,7 @@ export const tribeMichaelsMount: Tribe & { items: MichaelsMountItem[] } = {
     {
       name: "Plesiosaurus",
       rarity: "Rare",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 1000,
       description: `
@@ -211,7 +211,7 @@ export const tribeMichaelsMount: Tribe & { items: MichaelsMountItem[] } = {
     {
       name: "Hippogriff",
       rarity: "Rare",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 1000,
       description: `
@@ -243,7 +243,7 @@ export const tribeMichaelsMount: Tribe & { items: MichaelsMountItem[] } = {
     {
       name: "Pegasus",
       rarity: "Rare",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 1000,
       description: `

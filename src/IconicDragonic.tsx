@@ -1,3 +1,4 @@
+import { useShopSearch } from "./useShopSearch";
 import { sortItemsForDisplay } from "./itemDisplay";
 import { useMemo } from "react";
 import styles from "./IconicDragonic.module.css";
@@ -21,6 +22,7 @@ function calculateAdjustedPrice(item: Item, priceVariability: number): number {
 }
 
 export function IconicDragonic({ onBack }: { onBack?: () => void }) {
+  const { filterItems, searchControls } = useShopSearch();
   const settlementType = useSettlementType();
   const displayItems: DisplayItem[] = useMemo(() => {
     return getAvailableItems(tribeIconicDragonic.items, settlementType)
@@ -62,8 +64,9 @@ export function IconicDragonic({ onBack }: { onBack?: () => void }) {
           insults={tribeIconicDragonic.insults}
           shopName={tribeIconicDragonic.name}
         />
+        {searchControls(displayItems)}
         <section className={styles.grid} aria-label="Available items">
-          {sortItemsForDisplay(displayItems).map((item, index) => (
+          {sortItemsForDisplay(filterItems(displayItems)).map((item, index) => (
             <article
               key={item.name}
               className={`${styles.card} ${styles[`cardVariant${(index % 3) + 1}`]}`}

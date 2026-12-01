@@ -1,3 +1,5 @@
+import { TimeOfDaySelector, useTimeOfDay } from "./TimeOfDayContext";
+import { useShopSearch } from "./useShopSearch";
 import { sortItemsForDisplay } from "./itemDisplay";
 import { useMemo } from "react";
 import styles from "./ComedyGold.module.css";
@@ -9,7 +11,7 @@ import comedyGoldBackground from "./images/Comedy Gold.png";
 import { useSettlementType } from "./SettlementContext";
 import { getAvailableItems } from "./inventoryAvailability";
 
-type ComedyGoldItem = Item & { priceLabel?: string };
+type ComedyGoldItem = typeof tribeComedyGold.items[number];
 type DisplayItem = ComedyGoldItem & { finalPrice?: number };
 
 function calculateAdjustedPrice(item: Item, priceVariability: number): number {
@@ -22,7 +24,9 @@ function calculateAdjustedPrice(item: Item, priceVariability: number): number {
 }
 
 export function ComedyGold({ onBack }: { onBack?: () => void }) {
+  const { filterItems, searchControls } = useShopSearch();
   const settlementType = useSettlementType();
+  const { timeOfDay } = useTimeOfDay();
   const displayItems: DisplayItem[] = useMemo(() => {
     return getAvailableItems(tribeComedyGold.items, settlementType)
       .map((item) => {
@@ -37,6 +41,8 @@ export function ComedyGold({ onBack }: { onBack?: () => void }) {
       })
       .sort((a, b) => (a.finalPrice ?? Number.MAX_SAFE_INTEGER) - (b.finalPrice ?? Number.MAX_SAFE_INTEGER));
   }, [settlementType]);
+
+  const availableItems = displayItems.filter(item => !item.availableTimes || item.availableTimes.includes(timeOfDay));
 
   return (
     <div className={styles.app}>
@@ -59,8 +65,10 @@ export function ComedyGold({ onBack }: { onBack?: () => void }) {
           insults={tribeComedyGold.insults}
           shopName={tribeComedyGold.name}
         />
+        <TimeOfDaySelector />
+        {searchControls(availableItems)}
         <section className={styles.grid} aria-label="Available items">
-          {sortItemsForDisplay(displayItems).map((item) => {
+          {sortItemsForDisplay(filterItems(availableItems)).map((item) => {
             const priceText = item.priceLabel ?? `${(item.finalPrice ?? item.price).toLocaleString()} Gold`;
 
             return (

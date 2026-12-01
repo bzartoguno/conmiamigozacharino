@@ -19,7 +19,7 @@ export const tribePawsClawsMaws: Tribe & { items: PawsClawsMawsItem[] } = {
     {
       name: "Baby Basilisk",
       rarity: "Uncommon",
-      itemType: "Weapon",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `
@@ -49,7 +49,7 @@ export const tribePawsClawsMaws: Tribe & { items: PawsClawsMawsItem[] } = {
     {
       name: "Chimera Chick",
       rarity: "Uncommon",
-      itemType: "Weapon",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `
@@ -79,7 +79,7 @@ export const tribePawsClawsMaws: Tribe & { items: PawsClawsMawsItem[] } = {
     {
       name: "Shadow Pup",
       rarity: "Uncommon",
-      itemType: "Weapon",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `
@@ -109,7 +109,7 @@ export const tribePawsClawsMaws: Tribe & { items: PawsClawsMawsItem[] } = {
     {
       name: "Faerie Chest Weasel",
       rarity: "Uncommon",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `
@@ -139,7 +139,7 @@ export const tribePawsClawsMaws: Tribe & { items: PawsClawsMawsItem[] } = {
     {
       name: "Mimic Spawn",
       rarity: "Uncommon",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `
@@ -169,7 +169,7 @@ export const tribePawsClawsMaws: Tribe & { items: PawsClawsMawsItem[] } = {
     {
       name: "Pseudodragon Tyke",
       rarity: "Uncommon",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 250,
       description: `
@@ -199,7 +199,7 @@ export const tribePawsClawsMaws: Tribe & { items: PawsClawsMawsItem[] } = {
     {
       name: "Griffon Egg",
       rarity: "Rare",
-      itemType: "Weapon",
+      itemType: "Companion",
       attunment: false,
       price: 1000,
       description: `
@@ -229,7 +229,7 @@ export const tribePawsClawsMaws: Tribe & { items: PawsClawsMawsItem[] } = {
     {
       name: "Owlbear Cub",
       rarity: "Rare",
-      itemType: "Weapon",
+      itemType: "Companion",
       attunment: false,
       price: 1000,
       description: `
@@ -259,7 +259,7 @@ export const tribePawsClawsMaws: Tribe & { items: PawsClawsMawsItem[] } = {
     {
       name: "Owlbear Cub",
       rarity: "Rare",
-      itemType: "Weapon",
+      itemType: "Companion",
       attunment: false,
       price: 1000,
       description: "Type of Companion: Bodyguard (This is a combat NPC who will fight alongside you making fights slightly easier.) Size: Small Creature Type: Beast Armor Class: 13 Hit Points: 40 Speed: 40 ft. Resistances: N/A Age: Baby STR: +3 (16) DEX: -1 (8) CON: +1 (13) INT: -4 (3) WIS: -1 (8) CHR: -4 (3) Abilities Heavy Coat: At the start of each day, choose to gain resistance to bludgeoning, slashing, or piercing damage. Child Action Beak: +7 to hit, 1d10 + 5 piercing damage. Teen Action Claws: +7 to hit, 2d8 + 5 slashing damage. Adult Action Bear Hug Blitz: Once per short rest, grapple a single target. If successful, the owlbear may make up to four attacks against the grappled target.",
@@ -267,7 +267,7 @@ export const tribePawsClawsMaws: Tribe & { items: PawsClawsMawsItem[] } = {
     {
       name: "Displacer Kitten",
       rarity: "Rare",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 1000,
       description: `
@@ -297,7 +297,7 @@ export const tribePawsClawsMaws: Tribe & { items: PawsClawsMawsItem[] } = {
     {
       name: "Phantom Mouse",
       rarity: "Rare",
-      itemType: "Wondrous Item",
+      itemType: "Companion",
       attunment: false,
       price: 1000,
       description: `

@@ -1,3 +1,4 @@
+import { useShopSearch } from "./useShopSearch";
 import { sortItemsForDisplay } from "./itemDisplay";
 import { useMemo } from "react";
 import styles from "./ValhallaMart.module.css";
@@ -20,6 +21,7 @@ function calculateAdjustedPrice(item: Item, priceVariability: number): number {
 }
 
 export function ValhallaMart({ onBack }: { onBack?: () => void }) {
+  const { filterItems, searchControls } = useShopSearch();
   const settlementType = useSettlementType();
   const displayItems: DisplayItem[] = useMemo(() => {
     return getAvailableItems(tribeValhallaMart.items, settlementType)
@@ -68,8 +70,9 @@ export function ValhallaMart({ onBack }: { onBack?: () => void }) {
           insults={tribeValhallaMart.insults}
           shopName={tribeValhallaMart.name}
         />
+        {searchControls(displayItems)}
         <section className={styles.grid} aria-label="Available items">
-          {sortItemsForDisplay(displayItems).map((item, index) => (
+          {sortItemsForDisplay(filterItems(displayItems)).map((item, index) => (
             <article
               key={item.name}
               className={`${styles.card} ${styles[`cardVariant${(index % 4) + 1}`]}`}

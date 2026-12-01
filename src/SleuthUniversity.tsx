@@ -1,3 +1,4 @@
+import { useShopSearch } from "./useShopSearch";
 import { sortItemsForDisplay } from "./itemDisplay";
 import { useMemo } from "react";
 import styles from "./SleuthUniversity.module.css";
@@ -28,6 +29,7 @@ function formatPrice(item: DisplayItem): string {
 }
 
 export function SleuthUniversity({ onBack }: { onBack?: () => void }) {
+  const { filterItems, searchControls } = useShopSearch();
   const settlementType = useSettlementType();
   const displayItems: DisplayItem[] = useMemo(
     () =>
@@ -72,8 +74,9 @@ export function SleuthUniversity({ onBack }: { onBack?: () => void }) {
           insults={tribeSleuthUniversity.insults}
           shopName={tribeSleuthUniversity.name}
         />
+        {searchControls(displayItems)}
         <section className={styles.grid} aria-label="Available items">
-          {sortItemsForDisplay(displayItems).map((item, index) => (
+          {sortItemsForDisplay(filterItems(displayItems)).map((item, index) => (
             <article key={`${item.name}-${index}`} className={styles.card} data-item-rarity={item.rarity ?? "Common"}>
               <h2 className={styles.cardTitle}>{item.name}</h2>
               <p className="item-card-detail"><strong>Rarity:</strong> {item.rarity ?? "Common"}</p>

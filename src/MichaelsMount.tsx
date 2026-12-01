@@ -1,3 +1,4 @@
+import { useShopSearch } from "./useShopSearch";
 import { sortItemsForDisplay } from "./itemDisplay";
 import { useMemo } from "react";
 import styles from "./MichaelsMount.module.css";
@@ -20,6 +21,7 @@ function calculateAdjustedPrice(item: Item, priceVariability: number): number {
 }
 
 export function MichaelsMount({ onBack }: { onBack?: () => void }) {
+  const { filterItems, searchControls } = useShopSearch();
   const settlementType = useSettlementType();
   const displayItems: DisplayItem[] = useMemo(() => {
     return getAvailableItems(tribeMichaelsMount.items, settlementType)
@@ -68,8 +70,9 @@ export function MichaelsMount({ onBack }: { onBack?: () => void }) {
           insults={tribeMichaelsMount.insults}
           shopName={tribeMichaelsMount.name}
         />
+        {searchControls(displayItems)}
         <section className={styles.grid} aria-label="Available items">
-          {sortItemsForDisplay(displayItems).map((item, index) => (
+          {sortItemsForDisplay(filterItems(displayItems)).map((item, index) => (
             <article
               key={item.name}
               className={`${styles.card} ${styles[`cardVariant${(index % 4) + 1}`]}`}

@@ -1,3 +1,4 @@
+import { useShopSearch } from "./useShopSearch";
 import { sortItemsForDisplay } from "./itemDisplay";
 import { useMemo } from "react";
 import styles from "./MonsterMaker.module.css";
@@ -29,6 +30,7 @@ const cardPalettes = [
 ];
 
 export function MonsterMaker({ onBack }: { onBack?: () => void }) {
+  const { filterItems, searchControls } = useShopSearch();
   const settlementType = useSettlementType();
   const groupedItems = useMemo(() => {
     const categoryOrder = [
@@ -107,12 +109,13 @@ export function MonsterMaker({ onBack }: { onBack?: () => void }) {
           shopName={tribeMonsterMaker.name}
         />
 
+        {searchControls(groupedItems.flatMap(group => group.items))}
         <div className={styles.categories}>
           {groupedItems.map(({ category, items }) => (
             <section key={category} className={styles.categoryBlock} aria-label={category}>
               <h2 className={styles.categoryTitle}>{category}</h2>
               <div className={styles.grid}>
-                {sortItemsForDisplay(items).map((item, index) => (
+                {sortItemsForDisplay(filterItems(items)).map((item, index) => (
                   <article
                     key={item.name}
                     className={`${styles.card} ${

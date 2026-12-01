@@ -1,3 +1,4 @@
+import { useShopSearch } from "./useShopSearch";
 import { sortItemsForDisplay } from "./itemDisplay";
 import { useMemo } from "react";
 import styles from "./ApplegarthGuild.module.css";
@@ -21,6 +22,7 @@ function calculateAdjustedPrice(item: Item, priceVariability: number): number {
 }
 
 export function ApplegarthGuild({ onBack }: { onBack?: () => void }) {
+  const { filterItems, searchControls } = useShopSearch();
   const settlementType = useSettlementType();
   const displayItems: DisplayItem[] = useMemo(() => {
     return getAvailableItems(tribeApplegarthGuild.items, settlementType)
@@ -58,8 +60,9 @@ export function ApplegarthGuild({ onBack }: { onBack?: () => void }) {
           insults={tribeApplegarthGuild.insults}
           shopName={tribeApplegarthGuild.name}
         />
+        {searchControls(displayItems)}
         <section className={styles.grid} aria-label="Available items">
-          {sortItemsForDisplay(displayItems).map((item) => {
+          {sortItemsForDisplay(filterItems(displayItems)).map((item) => {
             const priceText = item.priceLabel ?? `${(item.finalPrice ?? item.price).toLocaleString()} Gold`;
 
             return (

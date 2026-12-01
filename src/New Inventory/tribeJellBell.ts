@@ -17,85 +17,6 @@ export const tribeJellBell: Tribe & { items: JellBellItem[] } = {
           ],
   items: [
     {
-      name: "1 - Slappy, +1 STR",
-      rarity: "Common",
-      itemType: "Wondrous Item",
-      attunment: false,
-      price: 40,
-      description: `2 - Zippy, +1 DEX
-3 - Hardy, +1 CON
-4 - Smarty, +1 INT
-5 - Jumpy, +1 WIS 6 - Happy, +1 CHA`,
-    },
-    {
-      name: "3 Star Bell",
-      rarity: "Uncommon",
-      itemType: "Wondrous Item",
-      attunment: false,
-      price: 250,
-      description: `(1,000G) – Roll a d4, d6, d8, d10, & a d12.
-4 Star Bell (2,500G) – Roll with advantage
-5 Star Bell (4,000G) – Pick a category and its result, then roll for the rest.
-Fuse two Slimes 500G.`,
-    },
-    {
-      name: "1 - Tiny, AC: 13, HP: x1",
-      rarity: "Uncommon",
-      itemType: "Wondrous Item",
-      attunment: false,
-      price: 250,
-      description: `2 & 3 - Small, AC: 15, HP: x2
-4 - Medium, AC: 17, HP`,
-    },
-    {
-      name: "1 - Liquidy, 5 HP, 10 ft Walk, 40 ft Swim",
-      rarity: "Uncommon",
-      itemType: "Wondrous Item",
-      attunment: false,
-      price: 250,
-      description: `2 - Bubbly, 10 HP, 40 ft Walk
-3 - Jiggly, 15 HP, 30 ft Walk
-4 - Rubbery, 15 HP, 35 ft Walk, 10 ft Climb
-5 - Sticky, 18 HP, 5 ft Walk, 5 ft Climb, 5 ft Swim
-6 - Bouncy, 20 HP, 25 ft Walk, 20 ft Climb
-7 - Slippery, 22 HP, ∞ ft Walk, but can't stop on its own
-8 - Chunky, 25 HP, 20 ft Walk`,
-    },
-    {
-      name: "1 - Cute Bow: Can telepathically communicate",
-      rarity: "Uncommon",
-      itemType: "Wondrous Item",
-      attunment: false,
-      price: 250,
-      description: `2 - An Outfit: Adds +1 to Charisma checks
-3 - Glitter: Leaves a sparkle trail
-4 - Cozy Blanket: It's just a blanket… what a waste
-5 - Snack Pouch: Heals Slime 1d6 once per long rest
-6 - Squeaky Toy: Gives +1 to Performance checks
-7 - Tiny Hat: Advantage on Deception checks
-8 - Jingle Collar: giving +1 to CON SAV
-9 - Friendship Bracelet: BFFs 4ever!
-10 - Slime Plushie`,
-    },
-    {
-      name: "1 - Pineapple Slime, Acid Resistance",
-      rarity: "Uncommon",
-      itemType: "Wondrous Item",
-      attunment: false,
-      price: 250,
-      description: `2 - Coconut Slime, Bludgeoning Resistance
-3 - Mint Slime, Cold Resistance
-4 - Cherry Slime, Fire Resistance
-5 - Vanilla Slime, Force Resistance
-6 - Lemon Slime, Lightning Resistance
-7 - Grape Slime, Necrotic Resistance
-8 - Durian Slime, Piercing Resistance
-9 - Lime Slime, Poison Resistance
-10 - Plum Slime, Psychic Resistance
-11 - Orange Slime, Radiant Resistance
-12 - Banana Slime, Thunder & Slashing Resistance`,
-    },
-    {
       name: "Perfume of Bewitching",
       rarity: "Common",
       itemType: "Wondrous Item",
@@ -104,40 +25,33 @@ Fuse two Slimes 500G.`,
       description: "This tiny vial contains magic perfume, enough for one use. You can use an action to apply the perfume to yourself, and its effect lasts 1 hour. For the duration, you have advantage on all Charisma checks directed at humanoids of challenge rating 1 or lower. Those subjected to the perfume's effect are not aware that they've been influenced by magic.",
     },
     {
-      name: "Kyrzin's Ooze",
-      rarity: "Very Rare",
-      itemType: "Wondrous Item",
-      attunment: true,
-      price: 2500,
-      description: `This opalescent, symbiotic goo comes sealed in a jar and slowly shifts and moves, as if endlessly exploring the jar's interior. To attune to this item, you must first drink the contents of the jar, unlocking the following properties.
-Resistant.
-While attuned to
-Kyrzin's ooze
-, you have resistance to poison and acid damage, and you're immune to the poisoned condition.
-Amorphous.
-As an action, you can speak a command word and cause your body to assume the amorphous qualities of an ooze. For the next minute, you (along with any equipment you're wearing or carrying) can move through a space as narrow as 1 inch wide without squeezing. Once you use this property, it can't be used again until the next dawn.
-Acid Breath.
-As an action, you can exhale acid in a 30-foot line that is 5 feet wide. Each creature in that line must make a DC 15 Dexterity saving throw, taking 36 (8d8) acid damage on a failed save, or half as much damage on a successful one. Once you use this property, it can't be used again until the next dawn.
-Symbiotic Nature.
-The ooze can't be removed from you while you're attuned to it, and you can't voluntarily end your attunement to it. If you're targeted by a spell that ends a curse, your attunement to the ooze ends, as it seeps out of you.
-If you die while the ooze is inside you, it bursts out and engulfs you, turning your corpse into a black pudding allied with the daelkyr (see the
-Monster Manual
-for the black pudding's stat block).`,
+      name: "3 Star Bell",
+      rarity: "Uncommon",
+      itemType: "Companion",
+      attunment: false,
+      price: 1000,
+      description: "Roll a d4, d6, d8, d10, and d12 to generate a slime companion.",
     },
     {
-          name: "4 Star Bell",
-          price: 2500,
-          description: "Roll 2d4, 2d6, 2d8, 2d10, & 2d12 and pick which ones you want.",
-        },
+      name: "4 Star Bell",
+      rarity: "Uncommon",
+      itemType: "Companion",
+      attunment: false,
+      price: 2500,
+      description: "Roll two sets of slime companion results and choose your favorite.",
+    },
     {
-          name: "5 Star Bell",
-          price: 4000,
-          description: "Pick a category and its result, then roll for the rest.",
-        },
+      name: "5 Star Bell",
+      rarity: "Uncommon",
+      itemType: "Companion",
+      attunment: false,
+      price: 4000,
+      description: "Pick a category and its result, then roll for the rest. View the available slime companion options below.",
+    },
     {
-          name: "Fuse two Slimes",
-          price: 500,
-          description: "Blend any two slimes together to see what fusion forms.",
-        }
+      name: "Fuse two Slimes",
+      price: 500,
+      description: "Blend any two slimes together to see what fusion forms.",
+    },
   ],
 };

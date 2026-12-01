@@ -1,3 +1,4 @@
+import { useShopSearch } from "./useShopSearch";
 import { sortItemsForDisplay } from "./itemDisplay";
 import { useMemo } from "react";
 import styles from "./EvansEnchantingEmporium.module.css";
@@ -28,6 +29,7 @@ function formatPrice(item: DisplayItem): string {
 }
 
 export function EvansEnchantingEmporium({ onBack }: { onBack?: () => void }) {
+  const { filterItems, searchControls } = useShopSearch();
   const settlementType = useSettlementType();
   const displayItems: DisplayItem[] = useMemo(
     () =>
@@ -77,8 +79,9 @@ export function EvansEnchantingEmporium({ onBack }: { onBack?: () => void }) {
           insults={tribeEvansEnchantingEmporium.insults}
           shopName={tribeEvansEnchantingEmporium.name}
         />
+        {searchControls(displayItems)}
         <section className={styles.grid} aria-label="Available items">
-          {sortItemsForDisplay(displayItems).map((item, index) => (
+          {sortItemsForDisplay(filterItems(displayItems)).map((item, index) => (
             <article key={`${item.name}-${index}`} className={styles.card} data-item-rarity={item.rarity ?? "Common"}>
               <div>
                 <h2 className={styles.cardTitle}>{item.name}</h2>

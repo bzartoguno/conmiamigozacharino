@@ -1,3 +1,4 @@
+import { useShopSearch } from "./useShopSearch";
 import { sortItemsForDisplay } from "./itemDisplay";
 import { useMemo } from "react";
 import styles from "./YeOldDonkey.module.css";
@@ -20,6 +21,7 @@ function calculateAdjustedPrice(item: Item, priceVariability: number): number {
 }
 
 export function YeOldDonkey({ onBack }: { onBack?: () => void }) {
+  const { filterItems, searchControls } = useShopSearch();
   const settlementType = useSettlementType();
 
   const displayItems: DisplayItem[] = useMemo(() => {
@@ -52,8 +54,9 @@ export function YeOldDonkey({ onBack }: { onBack?: () => void }) {
           insults={tribeYeOldDonkey.insults}
           shopName={tribeYeOldDonkey.name}
         />
+        {searchControls(displayItems)}
         <section className={styles.grid} aria-label="Available items">
-          {sortItemsForDisplay(displayItems).map((item) => (
+          {sortItemsForDisplay(filterItems(displayItems)).map((item) => (
             <article key={item.name} className={styles.card} data-item-rarity={item.rarity ?? "Common"}>
               <div className={styles.cardSurface}>
                 <h2 className={styles.cardTitle}>{item.name}</h2>

@@ -1,7 +1,9 @@
+import type { TimeOfDay } from "../TimeOfDayContext";
 import { Item, Tribe } from "../types";
 
 interface ComedyGoldItem extends Item {
   priceLabel?: string;
+  availableTimes?: TimeOfDay[];
 }
 
 interface ComedyGoldTribe extends Omit<Tribe, "items"> {
@@ -50,7 +52,8 @@ export const tribeComedyGold: ComedyGoldTribe = {
       attunment: false,
       price: 250,
       description: "Receive a \"Goblin Repellent\" token to avoid goblin mischief.",
-      priceLabel: "Showings are in the Morning 6:00 AM - 11:00 AM",
+      priceLabel: "Available at Dawn",
+      availableTimes: ["Dawn"],
     },
     {
       name: "The Fool's Quest",
@@ -59,7 +62,8 @@ export const tribeComedyGold: ComedyGoldTribe = {
       attunment: false,
       price: 250,
       description: "Boost your relationship and gimmicks of your pets or NPC companions.",
-      priceLabel: "Showings are in Midday 11:00 AM - 2:00 PM",
+      priceLabel: "Available at Day",
+      availableTimes: ["Day"],
     },
     {
       name: "Bard's Blunder",
@@ -68,7 +72,8 @@ export const tribeComedyGold: ComedyGoldTribe = {
       attunment: false,
       price: 250,
       description: "Get a \"Bardic Inspiration\" die (1d6) for use on any roll until your next long rest.",
-      priceLabel: "Showings are in Afternoon 2:00 PM - 6:00 PM",
+      priceLabel: "Available at Day",
+      availableTimes: ["Day"],
     },
     {
       name: "Wizard’s Wardrobe Woes",
@@ -77,7 +82,8 @@ export const tribeComedyGold: ComedyGoldTribe = {
       attunment: false,
       price: 250,
       description: "Boost friendship with NPC followers.",
-      priceLabel: "Showings are in the Evening 6:00 PM - 10:00 PM",
+      priceLabel: "Available at Dusk",
+      availableTimes: ["Dusk"],
     },
     {
       name: "Improve Classes",
@@ -86,7 +92,8 @@ export const tribeComedyGold: ComedyGoldTribe = {
       attunment: false,
       price: 250,
       description: "You can gain proficiency with any CHR-based skill for every two classes you attend. Unfortunately, they don't teach you expertise.",
-      priceLabel: "Only available at Night 10:00 PM - 2:00 AM",
+      priceLabel: "Available at Night",
+      availableTimes: ["Night"],
     },
     {
       name: "Old Props and Costumes",

@@ -1,3 +1,4 @@
+import { useShopSearch } from "./useShopSearch";
 import { sortItemsForDisplay } from "./itemDisplay";
 import { useMemo, useState } from "react";
 import styles from "./JellBell.module.css";
@@ -36,6 +37,7 @@ function calculateAdjustedPrice(item: Item, priceVariability: number): number {
 }
 
 export function JellBell({ onBack }: { onBack?: () => void }) {
+  const { filterItems, searchControls } = useShopSearch();
   const settlementType = useSettlementType();
   const [selectedTier, setSelectedTier] = useState<BellTier | null>(null);
   const [isSpinning, setIsSpinning] = useState(false);
@@ -213,8 +215,9 @@ export function JellBell({ onBack }: { onBack?: () => void }) {
 
         {renderResultPanel()}
 
+        {searchControls(displayItems)}
         <section className={styles.grid} aria-label="Available items">
-          {sortItemsForDisplay(displayItems).map((item, index) => {
+          {sortItemsForDisplay(filterItems(displayItems)).map((item, index) => {
             const itemIsBellTier = isBellTier(item.name);
 
             return (
@@ -232,6 +235,7 @@ export function JellBell({ onBack }: { onBack?: () => void }) {
                   <button
                     className={styles.generateButton}
                     type="button"
+                    disabled={isSpinning}
                     onClick={() => handleBellClick(item.name)}
                   >
                     Generate {item.name.replace(" Bell", "")} Slime

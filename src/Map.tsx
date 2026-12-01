@@ -1,3 +1,4 @@
+import { TimeOfDayProvider } from "./TimeOfDayContext";
 import { Other, DiceRolling, CardDraw } from "./Other";
 import { Goblins } from "./Goblins";
 import { Auctions } from "./Auction";
@@ -981,9 +982,9 @@ export function Map() {
   })();
 
   return (
-    <SettlementProvider settlementType={selectedSettlementType}>
+    <TimeOfDayProvider><SettlementProvider settlementType={selectedSettlementType}>
       {currentView}
-    </SettlementProvider>
+    </SettlementProvider></TimeOfDayProvider>
   );
 }
 
