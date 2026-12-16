@@ -1,8 +1,8 @@
-import jellyCityBackground from "./images/SandboxJellyCity.webp";
-import goblinMarketImage from "./images/GoblinMarket.png";
-import bookBombsImage from "./images/Book Bomb.png";
-import robinsRopesImage from "./images/Robins Ropes.png";
-import changingChurchImage from "./images/Changing Church.png";
+import jellyCityBackground from "./images/Worlds/SandboxJellyCity.webp";
+import goblinMarketImage from "./images/Shops/GoblinMarket.png";
+import bookBombsImage from "./images/Shops/Book Bomb.png";
+import robinsRopesImage from "./images/Shops/Robins Ropes.png";
+import changingChurchImage from "./images/Shops/Changing Church.png";
 import { BackButton } from "./BackButton";
 import styles from "./JellyCity.module.css";
 import { ShopButton } from "./ShopButton";

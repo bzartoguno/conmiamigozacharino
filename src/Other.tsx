@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { BackButton } from "./BackButton";
 import { tarotCards } from "./tarotCards";
 import styles from "./Other.module.css";
-import krumpImage from "./images/Krump.webp";
-import donkeyImage from "./images/donkey.gif";
-import tarotCatImage from "./images/TAROTCAT.jpg";
-import jpegImage from "./images/DoIKnowWhatAJpegIs.jpeg";
+import krumpImage from "./images/Other/Krump.webp";
+import fishingImage from "./images/Fishing/LegendaryFishPhione.png";
+import donkeyImage from "./images/ReadySetBet/donkey.gif";
+import tarotCatImage from "./images/Other/TAROTCAT.jpg";
+import jpegImage from "./images/Other/DoIKnowWhatAJpegIs.jpeg";
 
 const cahUrl: string = require("./images/Cards-png/cah_family_cards.txt");
 type Card = { id: string; text: string; image?: string };
@@ -27,8 +28,8 @@ function rollCustomDie(faces: number[], modifier: number, mode: Mode) {
   return { sets, totals, chosen };
 }
 
-type IconKind = "horse" | "dice" | "tarot" | "cards";
-const activityImages: Record<IconKind, string> = { dice: krumpImage, horse: donkeyImage, tarot: tarotCatImage, cards: jpegImage };
+type IconKind = "horse" | "dice" | "tarot" | "cards" | "fishing";
+const activityImages: Record<IconKind, string> = { fishing: fishingImage, dice: krumpImage, horse: donkeyImage, tarot: tarotCatImage, cards: jpegImage };
 
 function DieShape({ sides, value = 100 }: { sides: number; value?: number }) {
   const paths: Record<number, string> = {
@@ -46,6 +47,7 @@ function DieShape({ sides, value = 100 }: { sides: number; value?: number }) {
 }
 
 const activities: { label: string; route: string; icon: IconKind; detail: string; tag: string }[] = [
+  { label: "Fishing", route: "Fishing", icon: "fishing", detail: "Reel in fish, lost treasure or a fight from the depths.", tag: "Cast a line" },
   { label: "Horse racing", route: "ReadySetBet", icon: "horse", detail: "Pick your favorite. Follow the race to the finish line.", tag: "Off to the races" },
   { label: "Dice rolling", route: "DiceRolling", icon: "dice", detail: "CALEB PLEASE USE REAL DICE", tag: "And roll'n roll'n roll'n" },
   { label: "Tarot, draw", route: "TarotDraw", icon: "tarot", detail: "Don't worry I removed the NSFW cards", tag: "A little mystery" },

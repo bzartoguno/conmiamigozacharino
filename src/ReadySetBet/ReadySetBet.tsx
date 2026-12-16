@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { BackButton } from "../BackButton";
-import donkeyBackground from "../images/donkey.gif";
-import bettingBoardImage from "./assets/ReadySetBetBettingBoard.png";
-import raceTrackImage from "./assets/ReadySetBetRaceTrack.jpg";
+import donkeyBackground from "../images/ReadySetBet/donkey.gif";
+import bettingBoardImage from "../images/ReadySetBet/Race/ReadySetBetBettingBoard.png";
+import raceTrackImage from "../images/ReadySetBet/Race/ReadySetBetRaceTrack.jpg";
 import { readySetBetAssets, type ReadySetBetRacer } from "./assets";
 import styles from "./ReadySetBet.module.css";
 import { FINISH_SPACE, getWinningLaneIndex } from "./raceRules";

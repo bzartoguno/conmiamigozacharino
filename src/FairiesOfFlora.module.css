@@ -6,7 +6,7 @@
 }
 
 .backgroundImage {
-  background: url('./images/Floral.webp') no-repeat center center fixed;
+  background: url('./images/Shops/Floral.webp') no-repeat center center fixed;
   display: flex;
   background-size: cover;
   opacity: 0.8;

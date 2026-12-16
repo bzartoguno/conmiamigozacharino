@@ -1,6 +1,7 @@
 import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import App from "./App";
+import { BlankWorldTemplate } from "./Blank world template/BlankWorldTemplate";
 
 test("renders hub map with shop buttons", () => {
   render(<App />);
@@ -10,7 +11,12 @@ test("renders hub map with shop buttons", () => {
   ).toBeInTheDocument();
 
   expect(screen.getByRole("button", { name: /sandbox/i })).toBeInTheDocument();
-  expect(screen.getByRole("button", { name: /blank world template/i })).toBeInTheDocument();
+  for (const name of [
+    "Blank world template", "Off to Slay the Dragon", "Reset", "Escape the Pit",
+    "Onslaught", "Dungeon World", "Rock n Roll Tombstone",
+  ]) {
+    expect(screen.queryByRole("button", { name: new RegExp(name, "i") })).toBeNull();
+  }
   expect(screen.getByRole("button", { name: /strenuous portal/i })).toBeInTheDocument();
   expect(screen.getByRole("button", { name: /every shop/i })).toBeInTheDocument();
 });
@@ -72,9 +78,9 @@ test("sorts Sandbox destinations from the smallest settlement type to the larges
 });
 
 test("sorts blank-world placeholders from isolated dwelling to metropolis", () => {
-  render(<App />);
-
-  fireEvent.click(screen.getByRole("button", { name: "Blank world template, Work in progress" }));
+  render(
+    <BlankWorldTemplate allShops={[]} onBack={jest.fn()} onNavigate={jest.fn()} onSettlementChange={jest.fn()} />
+  );
 
   expect(
     screen.getByRole("navigation", { name: "Blank world settlements" }).textContent

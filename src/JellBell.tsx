@@ -6,7 +6,7 @@ import { BackButton } from "./BackButton";
 import { InsultBox } from "./InsultBox";
 import { Item } from "./types";
 import { JellBellItem, tribeJellBell } from "./New Inventory/tribeJellBell";
-import dragonicBackground from "./images/Iconic Dragonic.png";
+import dragonicBackground from "./images/Shops/Iconic Dragonic.png";
 import {
   GeneratedSlime,
   generateSlime,

@@ -1,10 +1,10 @@
-import withholdBackground from "./images/SandboxWytheholde.webp";
-import applegarthImage from "./images/Applegarth.webp";
-import robinsRopesImage from "./images/Robins Ropes.png";
-import oPapiesOracleReadingsImage from "./images/O Papies Oracle Readings.png";
-import supremeSmithyImage from "./images/Supreme Smithy.png";
-import floralImage from "./images/Floral.webp";
-import silentOathImage from "./images/Silent Oath.png";
+import withholdBackground from "./images/Worlds/SandboxWytheholde.webp";
+import applegarthImage from "./images/Shops/Applegarth.webp";
+import robinsRopesImage from "./images/Shops/Robins Ropes.png";
+import oPapiesOracleReadingsImage from "./images/Shops/O Papies Oracle Readings.png";
+import supremeSmithyImage from "./images/Shops/Supreme Smithy.png";
+import floralImage from "./images/Shops/Floral.webp";
+import silentOathImage from "./images/Shops/Silent Oath.png";
 import { BackButton } from "./BackButton";
 import styles from "./WithholdParker.module.css";
 import { ShopButton } from "./ShopButton";

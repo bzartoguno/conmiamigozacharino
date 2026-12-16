@@ -6,7 +6,7 @@ import { tribeArchivesGuild } from "./New Inventory/tribeArchivesGuild1";
 import { BackButton } from "./BackButton";
 import { InsultBox } from "./InsultBox";
 import { Item } from "./types";
-import archivesGuildBackground from "./images/Archives Guild.png";
+import archivesGuildBackground from "./images/Shops/Archives Guild.png";
 import { useSettlementType } from "./SettlementContext";
 import { getAvailableItems } from "./inventoryAvailability";
 

@@ -1,5 +1,6 @@
 import { TimeOfDayProvider } from "./TimeOfDayContext";
 import { Other, DiceRolling, CardDraw } from "./Other";
+import { Fishing } from "./FishingPage";
 import { Goblins } from "./Goblins";
 import { Auctions } from "./Auction";
 import { Blacks } from "./Black";
@@ -17,22 +18,22 @@ import { PearlsPotions } from "./PearlsPotions";
 import { FindAFriend } from "./FindAFriend";
 import { ComedyGold } from "./ComedyGold";
 import { DungeonCrawlerGuild } from "./DungeonCrawlerGuild";
-import bookBombPng from "./images/Book Bomb.png";
-import goblinmarket from "./images/GoblinMarket.png"
-import bulletsBuffsBeyondImage from "./images/Bullets Buffs and Beyond.webp";
-import applegarthImage from "./images/Applegarth.webp";
-import archivesGuildImage from "./images/Archives Guild.png";
-import auntPattiePieImage from "./images/Aunt Pattie Pie.png";
-import iconicDragonicImage from "./images/Iconic Dragonic.png";
-import navigationGuildImage from "./images/NavigationGuild-ezgif.com-webp-to-png-converter.png";
-import pearlsPotionsImage from "./images/Pearls Potions.png";
-import findAFriendImage from "./images/Find a Friend.png";
-import comedyGoldImage from "./images/Comedy Gold.png";
-import dungeonCrawlerGuildImage from "./images/Dungeon Crawler's Guild.png";
+import bookBombPng from "./images/Shops/Book Bomb.png";
+import goblinmarket from "./images/Shops/GoblinMarket.png"
+import bulletsBuffsBeyondImage from "./images/Shops/Bullets Buffs and Beyond.webp";
+import applegarthImage from "./images/Shops/Applegarth.webp";
+import archivesGuildImage from "./images/Shops/Archives Guild.png";
+import auntPattiePieImage from "./images/Shops/Aunt Pattie Pie.png";
+import iconicDragonicImage from "./images/Shops/Iconic Dragonic.png";
+import navigationGuildImage from "./images/Shops/NavigationGuild-ezgif.com-webp-to-png-converter.png";
+import pearlsPotionsImage from "./images/Shops/Pearls Potions.png";
+import findAFriendImage from "./images/Shops/Find a Friend.png";
+import comedyGoldImage from "./images/Shops/Comedy Gold.png";
+import dungeonCrawlerGuildImage from "./images/Shops/Dungeon Crawler's Guild.png";
 import { ChangingChurch } from "./ChangingChurch";
 import { NecromancyInsuranceCompany } from "./NecromancyInsuranceCompany";
-import changingChurchImage from "./images/Changing Church.png";
-import necromancyInsuranceImage from "./images/NecromanyInsuranceCo-ezgif.com-webp-to-png-converter.png";
+import changingChurchImage from "./images/Shops/Changing Church.png";
+import necromancyInsuranceImage from "./images/Shops/NecromanyInsuranceCo-ezgif.com-webp-to-png-converter.png";
 import { OPapiesOracleReadings } from "./OPapiesOracleReadings";
 import { RobinsRopes } from "./RobinsRopes";
 import { RunestoneRelay } from "./RunestoneRelay";
@@ -50,88 +51,88 @@ import { BigHome } from "./BigHome";
 import { WillsWeapons } from "./WillsWeapons";
 import { ButtingRams } from "./ButtingRams";
 import { YeOldDonkey } from "./YeOldDonkey";
-import oPapiesOracleReadingsImage from "./images/O Papies Oracle Readings.png";
-import robinsRopesImage from "./images/Robins Ropes.png";
-import runestoneRelayImage from "./images/Runestone Relay.png";
-import silentOathImage from "./images/Silent Oath.png";
-import supremeSmithyImage from "./images/Supreme Smithy.png";
-import willsWeaponsImage from "./images/Wills Weapons.png";
-import piggyBankImage from "./images/Piggy Bank.png";
-import yeOldDonkeyImage from "./images/Ye Old Donkey.png";
-import FizzyTale  from "./images/FizzyTale.png";
-import provisionsParadiseImage from "./images/Provisions Paradise.png";
+import oPapiesOracleReadingsImage from "./images/Shops/O Papies Oracle Readings.png";
+import robinsRopesImage from "./images/Shops/Robins Ropes.png";
+import runestoneRelayImage from "./images/Shops/Runestone Relay.png";
+import silentOathImage from "./images/Shops/Silent Oath.png";
+import supremeSmithyImage from "./images/Shops/Supreme Smithy.png";
+import willsWeaponsImage from "./images/Shops/Wills Weapons.png";
+import piggyBankImage from "./images/Shops/Piggy Bank.png";
+import yeOldDonkeyImage from "./images/Shops/Ye Old Donkey.png";
+import FizzyTale  from "./images/Shops/FizzyTale.png";
+import provisionsParadiseImage from "./images/Shops/Provisions Paradise.png";
 import { ProvisionsParadise } from "./ProvisionsParadise";
 import { useEffect, useState } from "react";
 import { sortShopButtons } from "./shopButtonStyles";
 import { HugInfo } from "./HugInfo";
-import hugImage from "./images/Hug.webp";
-import jellBellImage from "./images/Jell.webp";
+import hugImage from "./images/Shops/Hug.webp";
+import jellBellImage from "./images/Shops/Jell.webp";
 import { MonsterMaker } from "./MonsterMaker";
-import monsterImage from "./images/Monster.webp";
+import monsterImage from "./images/Shops/Monster.webp";
 import { PawsClawsMaws } from "./PawsClawsMaws";
-import pawsClawsMawsImage from "./images/Paws, Claws, & Maws.png";
+import pawsClawsMawsImage from "./images/Shops/Paws, Claws, & Maws.png";
 import { MichaelsMount } from "./MichaelsMount";
-import mountsImage from "./images/Mounts.webp";
+import mountsImage from "./images/Shops/Mounts.webp";
 import { ValhallaMart } from "./ValhallaMart";
-import valhallaMartImage from "./images/Valhalla Mart.png";
+import valhallaMartImage from "./images/Shops/Valhalla Mart.png";
 import { BlossomHotel } from "./BlossomHotel";
-import blossomHotelImage from "./images/Blossom Hotel.png";
+import blossomHotelImage from "./images/Shops/Blossom Hotel.png";
 import { SleuthUniversity } from "./SleuthUniversity";
-import sleuthUniversityImage from "./images/Sleuth.webp";
+import sleuthUniversityImage from "./images/Shops/Sleuth.webp";
 import { EvansEnchantingEmporium } from "./EvansEnchantingEmporium";
-import evansEnchantingEmporiumImage from "./images/Evan's Enchanting Emporium.png";
+import evansEnchantingEmporiumImage from "./images/Shops/Evan's Enchanting Emporium.png";
 import { FairiesOfFlora } from "./FairiesOfFlora";
-import floralImage from "./images/Floral.webp";
-import loadingScreenBackground from "./images/loading-screen.gif";
+import floralImage from "./images/Shops/Floral.webp";
+import loadingScreenBackground from "./images/Other/loading-screen.gif";
 import { GolemWorkshop } from "./GolemWorkshop";
-import golemWorkshopImage from "./images/Golem Work Shop.png";
+import golemWorkshopImage from "./images/Shops/Golem Work Shop.png";
 import { JazzPortablePotions } from "./JazzPortablePotions";
-import jazzPortablePotionsImage from "./images/Jazz's Portable Potions.png";
+import jazzPortablePotionsImage from "./images/Shops/Jazz's Portable Potions.png";
 import { JewelryGuild } from "./JewelryGuild";
-import jewelryGuildImage from "./images/Jewelry Guild.png";
+import jewelryGuildImage from "./images/Shops/Jewelry Guild.png";
 import { LabyrinthineLibrary } from "./LabyrinthineLibrary";
-import labyrinthineLibraryImage from "./images/Labyrinthine Labrary.png";
+import labyrinthineLibraryImage from "./images/Shops/Labyrinthine Labrary.png";
 import { NME } from "./NME";
-import nmeImage from "./images/N.M.E.png";
+import nmeImage from "./images/Shops/N.M.E.png";
 import { FizzyTales } from "./FizzyTales";
 import { AnalepticHoltTeag } from "./AnalepticHoltTeag";
 import { YeOldHomeDepot } from "./YeOldHomeDepot";
-import yeOldHomeDepotImage from "./images/Ye Old Home Depot.webp";
-import sandboxWorldMapImage from "./images/SandboxWorldMap.webp";
-import sandboxAnalepticHoltImage from "./images/SandboxAnalepticHolt.webp";
-import sandboxBallisticBellowsImage from "./images/SandboxBallisticBellows.webp";
-import sandboxBigHomeImage from "./images/SandboxBigHome.webp";
-import sandboxButtingRamsImage from "./images/SandboxButtingRams.webp";
-import sandboxByfordDolphinImage from "./images/SandboxByfordDolphin.webp";
-import sandboxCalidrisImage from "./images/SandboxCalidris.webp";
-import sandboxGraveBornImage from "./images/SandboxGraveBorn.webp";
-import sandboxHebronImage from "./images/SandboxHebron.webp";
-import sandboxJellyCityImage from "./images/SandboxJellyCity.webp";
-import sandboxMeanderImage from "./images/SandboxMeander.webp";
-import sandboxMerricksGroveImage from "./images/SandboxMerricksGrove.webp";
-import sandboxOrbitingCityImage from "./images/SandboxOrbitingCity.webp";
-import sandboxPopNFaithImage from "./images/SandboxPop-nFaith.webp";
-import sandboxSeymoursDriftImage from "./images/SandboxSeymoursDrift.webp";
-import sandboxWytheholdeImage from "./images/SandboxWytheholde.webp";
+import yeOldHomeDepotImage from "./images/Shops/Ye Old Home Depot.webp";
+import sandboxWorldMapImage from "./images/Worlds/SandboxWorldMap.webp";
+import sandboxAnalepticHoltImage from "./images/Worlds/SandboxAnalepticHolt.webp";
+import sandboxBallisticBellowsImage from "./images/Worlds/SandboxBallisticBellows.webp";
+import sandboxBigHomeImage from "./images/Worlds/SandboxBigHome.webp";
+import sandboxButtingRamsImage from "./images/Worlds/SandboxButtingRams.webp";
+import sandboxByfordDolphinImage from "./images/Worlds/SandboxByfordDolphin.webp";
+import sandboxCalidrisImage from "./images/Worlds/SandboxCalidris.webp";
+import sandboxGraveBornImage from "./images/Worlds/SandboxGraveBorn.webp";
+import sandboxHebronImage from "./images/Worlds/SandboxHebron.webp";
+import sandboxJellyCityImage from "./images/Worlds/SandboxJellyCity.webp";
+import sandboxMeanderImage from "./images/Worlds/SandboxMeander.webp";
+import sandboxMerricksGroveImage from "./images/Worlds/SandboxMerricksGrove.webp";
+import sandboxOrbitingCityImage from "./images/Worlds/SandboxOrbitingCity.webp";
+import sandboxPopNFaithImage from "./images/Worlds/SandboxPop-nFaith.webp";
+import sandboxSeymoursDriftImage from "./images/Worlds/SandboxSeymoursDrift.webp";
+import sandboxWytheholdeImage from "./images/Worlds/SandboxWytheholde.webp";
 import { JellyCity } from "./JellyCity";
 import { ByfordDolphinRobertson } from "./ByfordDolphinRobertson";
 import { Graveborn } from "./Graveborn";
 import { NeonLights } from "./NeonLights";
-import neonLightsButtonImage from "./images/NeonLights Icon.jpeg";
+import neonLightsButtonImage from "./images/Worlds/NeonLights Icon.jpeg";
 import { StrenuousPortal } from "./StrenuousPortal";
-import strenuousPortalButtonImage from "./images/StrenuousTrue.webp";
+import strenuousPortalButtonImage from "./images/Worlds/StrenuousTrue.webp";
 import { ReadySetBet, readySetBetMapButton } from "./ReadySetBet";
 import { SettlementProvider } from "./SettlementContext";
 import { SettlementType, sortBySettlementType } from "./inventoryAvailability";
 import { BlankWorldTemplate } from "./Blank world template/BlankWorldTemplate";
-import placeholderImage from "./images/Placeholder.jpg";
+import placeholderImage from "./images/Worlds/Placeholder.jpg";
 import worldButtonStyles from "./WorldButtons.module.css";
-import offToSlayTheDragonImage from "./images/Off to Slay the Dragon.jpg";
-import resetImage from "./images/Reset.jpg";
-import escapeThePitImage from "./images/Excape the pit.webp";
-import onslaughtImage from "./images/Onsluaght.jpg";
-import dungeonWorldImage from "./images/Dungeon World.PNG";
-import rockNRollTombstoneImage from "./images/Rock n Roll Tomestone.jpg";
+import offToSlayTheDragonImage from "./images/Worlds/Off to Slay the Dragon.jpg";
+import resetImage from "./images/Worlds/Reset.jpg";
+import escapeThePitImage from "./images/Worlds/Excape the pit.webp";
+import onslaughtImage from "./images/Worlds/Onsluaght.jpg";
+import dungeonWorldImage from "./images/Worlds/Dungeon World.PNG";
+import rockNRollTombstoneImage from "./images/Worlds/Rock n Roll Tomestone.jpg";
 
 // Remove stray whitespace/newlines from data URIs (defensive)
 function cleanDataUrl(s?: string) {
@@ -355,7 +356,19 @@ const upcomingWorlds = [
 ];
 
 const bottomHubButtons = ["BlankWorldTemplate", "EveryShop", "Other"];
-const orderedHubButtons = [...hubDestinations, ...upcomingWorlds].sort((a, b) => {
+const hiddenHubButtons = new Set([
+  "BlankWorldTemplate",
+  "off-to-slay-the-dragon",
+  "reset",
+  "escape-the-pit",
+  "onslaught",
+  "dungeon-world",
+  "rock-n-roll-tombstone",
+]);
+const visibleHubButtons = [...hubDestinations, ...upcomingWorlds].filter(
+  (button) => !hiddenHubButtons.has("routeKey" in button ? button.routeKey : button.key)
+);
+const orderedHubButtons = visibleHubButtons.sort((a, b) => {
   const bottomIndexA = "routeKey" in a ? bottomHubButtons.indexOf(a.routeKey) : -1;
   const bottomIndexB = "routeKey" in b ? bottomHubButtons.indexOf(b.routeKey) : -1;
   if (bottomIndexA !== bottomIndexB) {
@@ -760,6 +773,8 @@ export function Map() {
       return <FizzyTales onBack={handleBack} />;
     case "YeOldHomeDepot":
       return <YeOldHomeDepot onBack={handleBack} />;
+    case "Fishing":
+      return <Fishing onBack={handleBack} />;
     case "Other":
       return <Other onBack={handleBack} onNavigate={handleNavigate} />;
     case "DiceRolling":

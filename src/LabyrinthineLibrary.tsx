@@ -9,7 +9,7 @@ import {
   LabyrinthineLibraryItem,
   tribeLabyrinthineLibrary,
 } from "./New Inventory/tribeLabyrinthineLibrary";
-import labyrinthineLibraryBackground from "./images/Labyrinthine Labrary.png";
+import labyrinthineLibraryBackground from "./images/Shops/Labyrinthine Labrary.png";
 import { useSettlementType } from "./SettlementContext";
 import { getAvailableItems } from "./inventoryAvailability";
 

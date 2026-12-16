@@ -6,7 +6,7 @@ import { BackButton } from "./BackButton";
 import { InsultBox } from "./InsultBox";
 import { Item } from "./types";
 import { MichaelsMountItem, tribeMichaelsMount } from "./New Inventory/tribeMichaelsMount";
-import mountsBackground from "./images/Mounts.webp";
+import mountsBackground from "./images/Shops/Mounts.webp";
 import { useSettlementType } from "./SettlementContext";
 import { getAvailableItems } from "./inventoryAvailability";
 

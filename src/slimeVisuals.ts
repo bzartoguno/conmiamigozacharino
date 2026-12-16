@@ -1,24 +1,24 @@
-import bubbly from "./Jell Bell images/Bubbly.png";
-import chunky from "./Jell Bell images/Chunky.png";
-import jiggly from "./Jell Bell images/Jiggly.png";
-import liquidy from "./Jell Bell images/Liquidy.png";
-import rubbery from "./Jell Bell images/Rubbery.png";
-import slippery from "./Jell Bell images/Slippery.png";
-import sticky from "./Jell Bell images/Sticky.png";
-import bouncy from "./Jell Bell images/Bouncy.png";
-import slappy from "./Jell Bell images/Slappy.png";
-import zippy from "./Jell Bell images/Zippy.png";
-import hardy from "./Jell Bell images/Hardy.png";
-import smarty from "./Jell Bell images/Smarty.png";
-import jumpy from "./Jell Bell images/Jumpy.png";
-import happy from "./Jell Bell images/Happy.png";
-import cuteBow from "./Jell Bell images/Cute_Bow.png";
-import outfit from "./Jell Bell images/Outfit.png";
-import glitter from "./Jell Bell images/Glitter.png";
-import blanket from "./Jell Bell images/Blanket.png";
-import smallHat from "./Jell Bell images/Small_Hat.png";
-import bracelet from "./Jell Bell images/Bracelet.png";
-import slimePlush from "./Jell Bell images/Slime_Plush.png";
+import bubbly from "./images/JellBell/Bubbly.png";
+import chunky from "./images/JellBell/Chunky.png";
+import jiggly from "./images/JellBell/Jiggly.png";
+import liquidy from "./images/JellBell/Liquidy.png";
+import rubbery from "./images/JellBell/Rubbery.png";
+import slippery from "./images/JellBell/Slippery.png";
+import sticky from "./images/JellBell/Sticky.png";
+import bouncy from "./images/JellBell/Bouncy.png";
+import slappy from "./images/JellBell/Slappy.png";
+import zippy from "./images/JellBell/Zippy.png";
+import hardy from "./images/JellBell/Hardy.png";
+import smarty from "./images/JellBell/Smarty.png";
+import jumpy from "./images/JellBell/Jumpy.png";
+import happy from "./images/JellBell/Happy.png";
+import cuteBow from "./images/JellBell/Cute_Bow.png";
+import outfit from "./images/JellBell/Outfit.png";
+import glitter from "./images/JellBell/Glitter.png";
+import blanket from "./images/JellBell/Blanket.png";
+import smallHat from "./images/JellBell/Small_Hat.png";
+import bracelet from "./images/JellBell/Bracelet.png";
+import slimePlush from "./images/JellBell/Slime_Plush.png";
 
 export const bodyLayerByType: Record<string, string> = {
   Liquidy: liquidy,

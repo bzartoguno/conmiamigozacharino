@@ -6,7 +6,7 @@ import { BackButton } from "./BackButton";
 import { InsultBox } from "./InsultBox";
 import { Item } from "./types";
 import { NMEItem, tribeNME } from "./New Inventory/tribeNME";
-import nmeBackground from "./images/N.M.E.png";
+import nmeBackground from "./images/Shops/N.M.E.png";
 import { useSettlementType } from "./SettlementContext";
 import { getAvailableItems } from "./inventoryAvailability";
 

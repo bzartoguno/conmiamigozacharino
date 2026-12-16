@@ -1,0 +1,54 @@
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 5rem 1rem 2rem;
+  color: #f2fffc;
+  text-align: center;
+  background: radial-gradient(ellipse at top, #136979, #06293e 50%, #051323);
+}
+.panel { max-width: 620px; margin: auto; }
+.kicker { color: #7ef8da; text-transform: uppercase; letter-spacing: .17em; font-size: .8rem; font-weight: bold; }
+.panel h1 { font-size: clamp(2rem, 6vw, 3.4rem); margin: .35rem 0; }
+.panel p { line-height: 1.5; margin: .7rem auto; }
+.portrait { display: block; width: 80%; height: clamp(110px, 26vh, 250px); object-fit: contain; margin: 1rem auto; filter: drop-shadow(0 12px 18px #00152299); }
+.cast { border-radius: 3rem; background: #79f5d1; color: #042d39; padding: 1rem 3rem; font-family: inherit; font-size: 1.15rem; font-weight: bold; border: 0; margin: 1rem auto; cursor: pointer; }
+.cast:hover { background: #baffed; }
+.panel button:focus-visible { outline: 3px solid #ffdf8c; outline-offset: 4px; }
+.odds, .panel small { font-size: .9rem; color: #bbd9e6; }
+.water {
+  position: relative; width: min(100%, 370px); height: clamp(240px, 54vh, 560px);
+  touch-action: none; user-select: none; cursor: pointer; overflow: hidden;
+  border: 2px solid #89edff85; border-radius: 24px;
+  background: repeating-linear-gradient(0deg, transparent 0 9.7%, #b4faff16 9.7% 10%),
+    linear-gradient(115deg, transparent 15%, #fff1 15% 20%, transparent 20% 27%, #fff1 27% 29%, transparent 29%),
+    linear-gradient(#42c9ce, #08739c 37%, #07335c 75%, #071a37);
+  box-shadow: inset 0 0 28px #001d3855, 0 15px 40px #00112455;
+}
+.water * { pointer-events: none; position: absolute; }
+.fish { transform: translate(-50%, -50%); }
+.band { transform: translateY(-50%); left: 5%; width: 78%; height: 26%; box-sizing: border-box; border: 3px solid; border-radius: 16px; background: #70ffbc38; box-shadow: inset 0 0 20px #aaffc744; }
+.band img { left: 4%; top: 4%; height: 35%; width: 20%; object-fit: contain; }
+.fish { height: 16%; width: 19%; object-fit: contain; filter: drop-shadow(0 3px 4px #00102688); }
+.meter { right: 5%; bottom: 5%; height: 83%; width: 5%; background: #00152e99; border-radius: 30px; overflow: hidden; }
+.meter span { bottom: 0; left: 0; width: 100%; background: #8bffbd; }
+.percent { top: 3%; right: 2%; color: white; background: #002548; padding: 3px 6px; border-radius: 10px; }
+.stats { text-align: left; padding: 1.2rem; margin-top: 1rem; background: #05172ce6; border-radius: 16px; border: 1px solid #80ecff55; overflow-wrap: anywhere; }
+.stats p { white-space: pre-line; }
+.stats h3 { color: #7ef8da; }
+.scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); text-align: center; background: #133957; border-radius: 10px; padding: .7rem 0; gap: .5rem; }
+.health { display: block; width: 100%; accent-color: #79f5d1; margin: .6rem 0; }
+.combat { display: flex; align-items: end; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }
+.combat label { flex: 1 1 130px; }
+.combat input { display: block; width: 100%; box-sizing: border-box; margin-top: .4rem; padding: .9rem; background: #133957; color: white; border: 1px solid #80ecff88; border-radius: 12px; font: inherit; }
+.combat input::placeholder { color: #bed8e1; }
+.combat button { margin: 0; padding: .9rem 1.4rem; }
+.flee { border: 1px solid #ffac92; border-radius: 3rem; background: transparent; color: #ffcab6; cursor: pointer; font: inherit; }
+.stats summary { padding: .8rem 0; border-top: 1px solid #ffffff25; cursor: pointer; }
+.combat button:disabled, .cast:disabled { opacity: .5; cursor: not-allowed; }
+.hitCheck { background: #133957; padding: .85rem; border-radius: 12px; margin: .65rem 0; }
+.hitCheck button { margin: .5rem 0 0 .6rem; padding: .55rem .9rem; border: none; border-radius: 1rem; background: #79f5d1; color: #042d39; cursor: pointer; font: inherit; }
+.hitCheck button:last-child { background: #ffd2bc; }
+.target { display: flex; align-items: center; gap: .7rem; width: 100%; padding: .4rem .75rem; margin-bottom: .4rem; border: 1px solid #52718a; border-radius: 12px; color: white; background: #133957; font: inherit; cursor: pointer; }
+.target img { width: 42px; height: 42px; object-fit: contain; }
+.target[aria-pressed=true] { border-color: #79f5d1; color: #79f5d1; }
+.target:disabled { opacity: .6; cursor: default; }

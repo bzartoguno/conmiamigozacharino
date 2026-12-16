@@ -6,7 +6,7 @@ import { BackButton } from "./BackButton";
 import { InsultBox } from "./InsultBox";
 import { Item } from "./types";
 import { MonsterMakerItem, tribeMonsterMaker } from "./New Inventory/tribeMonsterMaker";
-import monsterBackground from "./images/Monster.webp";
+import monsterBackground from "./images/Shops/Monster.webp";
 import { useSettlementType } from "./SettlementContext";
 import { getAvailableItems } from "./inventoryAvailability";
 

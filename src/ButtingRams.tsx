@@ -1,10 +1,10 @@
-import buttingRamsBackground from "./images/SandboxButtingRams.webp";
-import goblinMarketImage from "./images/GoblinMarket.png";
-import blackMarketImage from "./images/Black Market.jpg";
-import bulletsBuffsBeyondImage from "./images/Bullets Buffs and Beyond.webp";
-import runestoneRelayImage from "./images/Runestone Relay.png";
-import supremeSmithyImage from "./images/Supreme Smithy.png";
-import willsWeaponsImage from "./images/Wills Weapons.png";
+import buttingRamsBackground from "./images/Worlds/SandboxButtingRams.webp";
+import goblinMarketImage from "./images/Shops/GoblinMarket.png";
+import blackMarketImage from "./images/Shops/Black Market.jpg";
+import bulletsBuffsBeyondImage from "./images/Shops/Bullets Buffs and Beyond.webp";
+import runestoneRelayImage from "./images/Shops/Runestone Relay.png";
+import supremeSmithyImage from "./images/Shops/Supreme Smithy.png";
+import willsWeaponsImage from "./images/Shops/Wills Weapons.png";
 import { BackButton } from "./BackButton";
 import styles from "./ButtingRams.module.css";
 import { ShopButton } from "./ShopButton";

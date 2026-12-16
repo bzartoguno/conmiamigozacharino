@@ -1,19 +1,19 @@
 .rainbow {
-  animation: rainbowColors 30s linear infinite;
+  animation: rainbowColors 16s linear infinite both;
+  text-shadow: 0 1px 3px #080322, 0 0 6px #080322;
+  background-image: linear-gradient(180deg, transparent 35%, #100330aa);
 }
-
 @keyframes rainbowColors {
-  0%, 100% { background-color: #8c203b; }
-  16.67% { background-color: #914414; }
-  33.33% { background-color: #75600c; }
-  50% { background-color: #176449; }
-  66.67% { background-color: #234c9b; }
-  83.33% { background-color: #71309b; }
+  0%, 100% { background-color: #ff008c; }
+  16.67% { background-color: #ff5024; }
+  33.33% { background-color: #ffca08; }
+  50% { background-color: #00f598; }
+  66.67% { background-color: #00baff; }
+  83.33% { background-color: #932aff; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .rainbow {
     animation: none;
-    background-image: linear-gradient(135deg, #8c203b, #914414, #75600c, #176449, #234c9b, #71309b);
+    background-image: linear-gradient(transparent, #100330aa), linear-gradient(135deg, #ff008c, #ff5024, #ffca08, #00f598, #00baff, #932aff);
   }
 }

@@ -6,7 +6,7 @@ import { tribeDungeonCrawlerGuild } from "./New Inventory/tribeDungeonCrawlerGui
 import { BackButton } from "./BackButton";
 import { InsultBox } from "./InsultBox";
 import { Item } from "./types";
-import dungeonCrawlerGuildBackground from "./images/Dungeon Crawler's Guild.png";
+import dungeonCrawlerGuildBackground from "./images/Shops/Dungeon Crawler's Guild.png";
 import { useSettlementType } from "./SettlementContext";
 import { getAvailableItems } from "./inventoryAvailability";
 

@@ -7,7 +7,7 @@ import { tribeComedyGold } from "./New Inventory/tribeComedyGold";
 import { BackButton } from "./BackButton";
 import { InsultBox } from "./InsultBox";
 import { Item } from "./types";
-import comedyGoldBackground from "./images/Comedy Gold.png";
+import comedyGoldBackground from "./images/Shops/Comedy Gold.png";
 import { useSettlementType } from "./SettlementContext";
 import { getAvailableItems } from "./inventoryAvailability";
 

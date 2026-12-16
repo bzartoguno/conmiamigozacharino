@@ -5,7 +5,7 @@ import styles from "./FindAFriend.module.css";
 import { tribeFindAFriend } from "./New Inventory/tribeFindAFriend";
 import { BackButton } from "./BackButton";
 import { InsultBox } from "./InsultBox";
-import findAFriendBackground from "./images/Find a Friend.png";
+import findAFriendBackground from "./images/Shops/Find a Friend.png";
 import { Item } from "./types";
 import { useSettlementType } from "./SettlementContext";
 import { getAvailableItems } from "./inventoryAvailability";

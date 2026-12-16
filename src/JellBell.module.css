@@ -9,7 +9,7 @@
 }
 
 .backgroundImage {
-  background: url('./images/Jell.webp') center / cover no-repeat fixed;
+  background: url('./images/Shops/Jell.webp') center / cover no-repeat fixed;
   display: flex;
   opacity: 0.22;
   margin: 0;

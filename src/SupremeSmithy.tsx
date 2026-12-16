@@ -1,6 +1,6 @@
 import { ShopTemplate } from "./ShopTemplate";
 import { tribeSupremeSmithy } from "./New Inventory/tribeSupremeSmithy";
-import supremeSmithyBackground from "./images/Supreme Smithy.png";
+import supremeSmithyBackground from "./images/Shops/Supreme Smithy.png";
 import styles from "./SupremeSmithy.module.css";
 
 export function SupremeSmithy({ onBack }: { onBack?: () => void }) {

@@ -9,7 +9,7 @@ import {
   EvansEnchantingItem,
   tribeEvansEnchantingEmporium,
 } from "./New Inventory/tribeEvansEnchantingEmporium";
-import evansEnchantingBackground from "./images/Evan's Enchanting Emporium.png";
+import evansEnchantingBackground from "./images/Shops/Evan's Enchanting Emporium.png";
 import { useSettlementType } from "./SettlementContext";
 import { getAvailableItems } from "./inventoryAvailability";
 

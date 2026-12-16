@@ -6,7 +6,7 @@ import { tribeChangingChurch } from "./New Inventory/tribeChangingChurch";
 import { BackButton } from "./BackButton";
 import { InsultBox } from "./InsultBox";
 import { Item } from "./types";
-import changingChurchBackground from "./images/Changing Church.png";
+import changingChurchBackground from "./images/Shops/Changing Church.png";
 import { useSettlementType } from "./SettlementContext";
 import { getAvailableItems } from "./inventoryAvailability";
 

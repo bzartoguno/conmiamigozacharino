@@ -6,7 +6,7 @@ import { tribeRunestoneRelay } from "./New Inventory/tribeRunestoneRelay";
 import { BackButton } from "./BackButton";
 import { InsultBox } from "./InsultBox";
 import { Item } from "./types";
-import runestoneRelayBackground from "./images/Runestone Relay.png";
+import runestoneRelayBackground from "./images/Shops/Runestone Relay.png";
 import { useSettlementType } from "./SettlementContext";
 import { getAvailableItems } from "./inventoryAvailability";
 

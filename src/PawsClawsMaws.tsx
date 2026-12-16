@@ -6,7 +6,7 @@ import { BackButton } from "./BackButton";
 import { InsultBox } from "./InsultBox";
 import { Item } from "./types";
 import { PawsClawsMawsItem, tribePawsClawsMaws } from "./New Inventory/tribePawsClawsMaws";
-import pawsClawsMawsBackground from "./images/Paws, Claws, & Maws.png";
+import pawsClawsMawsBackground from "./images/Shops/Paws, Claws, & Maws.png";
 import { useSettlementType } from "./SettlementContext";
 import { getAvailableItems } from "./inventoryAvailability";
 

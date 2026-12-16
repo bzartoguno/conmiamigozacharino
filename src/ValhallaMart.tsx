@@ -6,7 +6,7 @@ import { BackButton } from "./BackButton";
 import { InsultBox } from "./InsultBox";
 import { Item } from "./types";
 import { ValhallaMartItem, tribeValhallaMart } from "./New Inventory/tribeValhallaMart";
-import valhallaBackground from "./images/Valhalla Mart.png";
+import valhallaBackground from "./images/Shops/Valhalla Mart.png";
 import { useSettlementType } from "./SettlementContext";
 import { getAvailableItems } from "./inventoryAvailability";
 

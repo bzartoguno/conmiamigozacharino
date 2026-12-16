@@ -61,6 +61,7 @@
 
 /* Activity art also carries through to each activity's page. */
 .activity { background-size: cover; background-position: center; }
+.fishing { --accent: #63f4dc; background-size: cover, contain; background-repeat: no-repeat; background-color: #08425a; }
 .icon { overflow: hidden; background: #0b1021; }
 .icon img { width: 100%; height: 100%; object-fit: cover; }
 .imagePage { background-size: cover; background-position: center; background-attachment: fixed; }

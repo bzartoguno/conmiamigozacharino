@@ -1,22 +1,22 @@
 import { useMemo, useState } from "react";
 import { BackButton } from "./BackButton";
 import styles from "./SandboxMenu.module.css";
-import sandboxWorldMapImage from "./images/SandboxWorldMap.webp";
-import sandboxAnalepticHoltImage from "./images/SandboxAnalepticHolt.webp";
-import sandboxBallisticBellowsImage from "./images/SandboxBallisticBellows.webp";
-import sandboxBigHomeImage from "./images/SandboxBigHome.webp";
-import sandboxButtingRamsImage from "./images/SandboxButtingRams.webp";
-import sandboxByfordDolphinImage from "./images/SandboxByfordDolphin.webp";
-import sandboxCalidrisImage from "./images/SandboxCalidris.webp";
-import sandboxGraveBornImage from "./images/SandboxGraveBorn.webp";
-import sandboxHebronImage from "./images/SandboxHebron.webp";
-import sandboxJellyCityImage from "./images/SandboxJellyCity.webp";
-import sandboxMeanderImage from "./images/SandboxMeander.webp";
-import sandboxMerricksGroveImage from "./images/SandboxMerricksGrove.webp";
-import sandboxOrbitingCityImage from "./images/SandboxOrbitingCity.webp";
-import sandboxPopNFaithImage from "./images/SandboxPop-nFaith.webp";
-import sandboxSeymoursDriftImage from "./images/SandboxSeymoursDrift.webp";
-import sandboxWytheholdeImage from "./images/SandboxWytheholde.webp";
+import sandboxWorldMapImage from "./images/Worlds/SandboxWorldMap.webp";
+import sandboxAnalepticHoltImage from "./images/Worlds/SandboxAnalepticHolt.webp";
+import sandboxBallisticBellowsImage from "./images/Worlds/SandboxBallisticBellows.webp";
+import sandboxBigHomeImage from "./images/Worlds/SandboxBigHome.webp";
+import sandboxButtingRamsImage from "./images/Worlds/SandboxButtingRams.webp";
+import sandboxByfordDolphinImage from "./images/Worlds/SandboxByfordDolphin.webp";
+import sandboxCalidrisImage from "./images/Worlds/SandboxCalidris.webp";
+import sandboxGraveBornImage from "./images/Worlds/SandboxGraveBorn.webp";
+import sandboxHebronImage from "./images/Worlds/SandboxHebron.webp";
+import sandboxJellyCityImage from "./images/Worlds/SandboxJellyCity.webp";
+import sandboxMeanderImage from "./images/Worlds/SandboxMeander.webp";
+import sandboxMerricksGroveImage from "./images/Worlds/SandboxMerricksGrove.webp";
+import sandboxOrbitingCityImage from "./images/Worlds/SandboxOrbitingCity.webp";
+import sandboxPopNFaithImage from "./images/Worlds/SandboxPop-nFaith.webp";
+import sandboxSeymoursDriftImage from "./images/Worlds/SandboxSeymoursDrift.webp";
+import sandboxWytheholdeImage from "./images/Worlds/SandboxWytheholde.webp";
 
 type SandboxTown = {
   key: string;

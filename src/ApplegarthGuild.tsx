@@ -6,7 +6,7 @@ import { tribeApplegarthGuild } from "./New Inventory/tribeApplegarthGuild";
 import { BackButton } from "./BackButton";
 import { InsultBox } from "./InsultBox";
 import { Item } from "./types";
-import applegarthBackground from "./images/Applegarth.webp";
+import applegarthBackground from "./images/Shops/Applegarth.webp";
 import { useSettlementType } from "./SettlementContext";
 import { getAvailableItems } from "./inventoryAvailability";
 

@@ -6,7 +6,7 @@ import { tribeBookBombs } from "./New Inventory/tribeBookBombs";
 import { BackButton } from "./BackButton";
 import { InsultBox } from "./InsultBox";
 import { Item } from "./types";
-import bookBombBackground from "./images/Book Bomb.png";
+import bookBombBackground from "./images/Shops/Book Bomb.png";
 import { useSettlementType } from "./SettlementContext";
 import { getAvailableItems } from "./inventoryAvailability";
 
