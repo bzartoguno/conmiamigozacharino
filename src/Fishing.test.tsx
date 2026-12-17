@@ -1,3 +1,4 @@
+import { Profiler } from "react";
 import { Terrarium, swim } from "./Terrarium";
 import { setCookie } from "./cookies";
 import { act, fireEvent, render, screen } from "@testing-library/react";
@@ -6,6 +7,32 @@ import { advance, fightTable, pickEncounter, fishPools, hook, prizes, startRound
 import { encounters, enemyTurn } from "./fishingEncounters";
 
 afterEach(() => { jest.restoreAllMocks(); jest.useRealTimers(); });
+
+test("repeated casts animate without React updates or leftover frames", () => {
+  jest.useFakeTimers();
+  jest.spyOn(Math, "random").mockReturnValue(.5);
+  const renderCount = jest.fn();
+  const frames = jest.spyOn(window, "requestAnimationFrame");
+  const { unmount } = render(<Profiler id="fishing" onRender={renderCount}>
+    <Fishing onBack={jest.fn()} />
+  </Profiler>);
+  for (let i = 0; i < 30; i++) {
+    fireEvent.click(screen.getByText(i ? "Cast again" : "Cast line"));
+    renderCount.mockClear();
+    act(() => { jest.advanceTimersByTime(500); });
+    expect(renderCount).not.toHaveBeenCalled();
+    expect(screen.queryByText("35%")).toBeNull();
+    act(() => { jest.advanceTimersByTime(9000); });
+    frames.mockClear();
+    act(() => { jest.advanceTimersByTime(1000); });
+    expect(frames).not.toHaveBeenCalled();
+  }
+  fireEvent.click(screen.getByText("Cast again"));
+  unmount();
+  frames.mockClear();
+  act(() => { jest.advanceTimersByTime(1000); });
+  expect(frames).not.toHaveBeenCalled();
+});
 
 function landCatch(roll: number, enemyIndex = 2) {
   jest.useFakeTimers();

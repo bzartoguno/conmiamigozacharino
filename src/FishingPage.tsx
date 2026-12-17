@@ -162,12 +162,14 @@ export function Fishing({ onBack }: { onBack: () => void }) {
   const [phase, setPhase] = useState<"ready" | "playing" | "landed" | "lost" | "fled">("ready");
   const round = useRef(startRound());
   const held = useRef(false);
-  const [view, setView] = useState({ ...round.current, inside: true });
+  const bandLayer = useRef<HTMLSpanElement>(null);
+  const fishLayer = useRef<HTMLSpanElement>(null);
+  const fill = useRef<HTMLSpanElement>(null);
+  const percent = useRef<HTMLSpanElement>(null);
 
   function cast() {
     held.current = false;
     round.current = startRound();
-    setView({ ...round.current, inside: true });
     setCatch(hook());
     setBobberIndex(index => (index + 1) % bobbers.length);
     setPhase("playing");
@@ -180,13 +182,31 @@ export function Fishing({ onBack }: { onBack: () => void }) {
 
   useEffect(() => {
     if (phase !== "playing" || !catchInfo) return;
+    const band = bandLayer.current!;
+    const fish = fishLayer.current!;
+    const meter = fill.current!;
+    const label = percent.current!;
+    let previousProgress = -1;
+    let previousInside = true;
     let last = performance.now();
     let frame: number;
     function tick(now: number) {
       const state = round.current;
       const inside = advance(state, Math.max(0, Math.min(.05, (now - last) / 1000)), held.current, catchInfo!.difficulty);
       last = now;
-      setView({ ...state, inside });
+      // Full-size layers keep positions relative to the water without layout reads.
+      band.style.transform = `translate3d(0, ${state.y - 50}%, 0)`;
+      fish.style.transform = `translate3d(${state.fishX - 50}%, ${state.fish - 50}%, 0)`;
+      meter.style.transform = `scaleY(${state.progress / 100})`;
+      if (previousInside !== inside) {
+        band.style.color = inside ? "#85ffbc" : "#ffca76";
+        previousInside = inside;
+      }
+      const progress = Math.floor(state.progress);
+      if (progress !== previousProgress) {
+        label.textContent = progress + "%";
+        previousProgress = progress;
+      }
       if (state.progress === 100 || state.progress === 0) {
         setPhase(state.progress ? "landed" : "lost");
       } else frame = requestAnimationFrame(tick);
@@ -210,6 +230,7 @@ export function Fishing({ onBack }: { onBack: () => void }) {
       {playing ? <>
         <p>Keep the fish inside the glowing band until the meter fills.</p>
         <button className={styles.water} aria-label="Lift bobber" autoFocus
+          onClick={event => event.stopPropagation()}
           onPointerDown={e => {
             if (!e.isPrimary || e.button !== 0) return;
             e.currentTarget.setPointerCapture(e.pointerId);
@@ -223,12 +244,14 @@ export function Fishing({ onBack }: { onBack: () => void }) {
             }
           }}
           onKeyUp={release} onContextMenu={e => e.preventDefault()}>
-          <span className={styles.band} style={{ top: view.y + "%", borderColor: view.inside ? "#85ffbc" : "#ffca76" }}>
-            <img src={bobbers[bobberIndex]} alt="" />
+          <span ref={bandLayer} className={styles.layer}>
+            <span className={styles.band}><img src={bobbers[bobberIndex]} alt="" /></span>
           </span>
-          <img className={styles.fish} style={{ left: view.fishX + "%", top: view.fish + "%" }} src={mystery} alt="" />
-          <span className={styles.meter}><span style={{ height: view.progress + "%" }} /></span>
-          <span className={styles.percent}>{Math.floor(view.progress)}%</span>
+          <span ref={fishLayer} className={styles.layer}>
+            <img className={styles.fish} src={mystery} alt="" />
+          </span>
+          <span className={styles.meter}><span ref={fill} /></span>
+          <span className={styles.percent} ref={percent}>35%</span>
         </button>
         <p>Tap or hold to lift the bobber · Release to sink · Space also works</p>
       </> : <>
