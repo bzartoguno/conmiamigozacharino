@@ -1,3 +1,4 @@
+import { FishingActionButton } from "./FishingActions";
 import { useEffect, useRef, useState } from "react";
 import { getCookie, setCookie } from "./cookies";
 import { Catch, collectibles } from "./fishingGame";
@@ -73,10 +74,22 @@ function Tank({ residents, close }: { residents: Resident[]; close: () => void }
       vx: (i % 2 ? -1 : 1) * (45 + Math.random() * 40),
       vy: (i % 3 ? 1 : -1) * (22 + Math.random() * 33)
     }));
+    // Read layout on resize, not after animation writes on every frame.
+    let width = 0, height = 0, size = 0;
+    const measure = () => {
+      width = tank.clientWidth;
+      height = tank.clientHeight;
+      size = sprites[0].offsetWidth;
+    };
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(measure);
+    observer?.observe(tank);
+    observer?.observe(sprites[0]);
+    window.addEventListener("resize", measure);
     let frame: number;
     let last = performance.now();
     function draw(now: number) {
-      swim(school.current, Math.min(.05, (now - last) / 1000), tank.clientWidth, tank.clientHeight, sprites[0].offsetWidth);
+      swim(school.current, Math.min(.05, (now - last) / 1000), width, height, size);
       sprites.forEach((img, i) => {
         const f = school.current[i];
         img.style.transform = "translate3d(" + f.x + "px," + f.y + "px,0)";
@@ -85,14 +98,18 @@ function Tank({ residents, close }: { residents: Resident[]; close: () => void }
       frame = requestAnimationFrame(draw);
     }
     draw(last);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, [paused]);
   return <dialog ref={area} className={styles.tank} aria-label="Terrarium" onCancel={close}>
     {residents.map((item, i) => <img key={i} alt={item.name} title={item.name} src={item.image} />)}
     {!residents.length && <p>Catch a rare or legendary fish or a Mythic Mystery Box to fill your terrarium.</p>}
     <nav>
-      <button autoFocus onClick={close}>Back to fishing</button>
-      {!!residents.length && <button onClick={() => setPaused(!paused)}>{paused ? "Resume" : "Pause"}</button>}
+      <FishingActionButton autoFocus onClick={close}>Back to fishing</FishingActionButton>
+      {!!residents.length && <FishingActionButton onClick={() => setPaused(!paused)}>{paused ? "Resume" : "Pause"}</FishingActionButton>}
     </nav>
   </dialog>;
 }
@@ -124,17 +141,17 @@ export function Terrarium({ caught }: { caught?: Catch }) {
   }
 
   return <div className={styles.controls}>
-    {item && !added && !replace && <button onClick={() => residents.length === limit ? setReplace(true) : keep(residents.length)}>Add to terrarium</button>}
+    {item && !added && !replace && <FishingActionButton onClick={() => residents.length === limit ? setReplace(true) : keep(residents.length)}>Add to terrarium</FishingActionButton>}
     {replace && <div>
       <p>Which resident should leave to make room for {item?.name}?</p>
-      {residents.map((fish, i) => <button key={i} onClick={() => keep(i)}>
+      {residents.map((fish, i) => <FishingActionButton key={i} onClick={() => keep(i)}>
         <img src={fish.image} alt="" />{i + 1}. {fish.name}
-      </button>)}
-      <button onClick={() => setReplace(false)}>Cancel</button>
+      </FishingActionButton>)}
+      <FishingActionButton onClick={() => setReplace(false)}>Cancel</FishingActionButton>
     </div>}
     {added && <p role="status">Added {item?.name} to your terrarium.</p>}
     {error && <p role="alert">Enable cookies to save your terrarium.</p>}
-    <button onClick={() => setOpen(true)}>Terrarium ({residents.length}/5)</button>
+    <FishingActionButton onClick={() => setOpen(true)}>Terrarium ({residents.length}/5)</FishingActionButton>
     {open && <Tank residents={residents} close={() => setOpen(false)} />}
   </div>;
 }

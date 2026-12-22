@@ -9,7 +9,7 @@ function App() {
         return;
       }
 
-      if (target.closest("button")) {
+      if (target.closest("button") && !event.composedPath().some(node => node instanceof Element && node.hasAttribute("data-preserve-scroll"))) {
         window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       }
     };

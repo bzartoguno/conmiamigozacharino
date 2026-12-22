@@ -63,6 +63,89 @@ export function victoryLoot(cr: number) {
 
 export const fishPools = [
   [
+    { name: "Bass", image: require("./images/Fishing/CommonFishBass.webp") },
+    { name: "Blood Angler", image: require("./images/Fishing/CommonFishBloodAngler.gif") },
+    { name: "Blood Jellyfish", image: require("./images/Fishing/CommonFishBloodJellyfish.gif") },
+    { name: "Blue Jellyfish", image: require("./images/Fishing/CommonFishBlueJellyfish.gif") },
+    { name: "Borne", image: require("./images/Fishing/CommonFishBorne.webp") },
+    { name: "Charp", image: require("./images/Fishing/CommonFishCharp.webp") },
+    { name: "Chask", image: require("./images/Fishing/CommonFishChask.webp") },
+    { name: "Chlam", image: require("./images/Fishing/CommonFishChlam.webp") },
+    { name: "Chrustacean", image: require("./images/Fishing/CommonFishChrustacean.webp") },
+    { name: "Chuttle", image: require("./images/Fishing/CommonFishChuttle.webp") },
+    { name: "Cone Hermit", image: require("./images/Fishing/CommonFishConeHermit.webp") },
+    { name: "Crust Urchin", image: require("./images/Fishing/CommonFishCrustUrchin.webp") },
+    { name: "Cuegong", image: require("./images/Fishing/CommonFishCuegong.webp") },
+    { name: "Engel", image: require("./images/Fishing/CommonFishEngel.webp") },
+    { name: "Flameater", image: require("./images/Fishing/CommonFishFlameater.webp") },
+    { name: "Fleur", image: require("./images/Fishing/CommonFishFleur.webp") },
+    { name: "Flinnlin", image: require("./images/Fishing/CommonFishFlinnlin.webp") },
+    { name: "Floonid", image: require("./images/Fishing/CommonFishFloonid.webp") },
+    { name: "Fungo Jellyfish", image: require("./images/Fishing/CommonFishFungoJellyfish.gif") },
+    { name: "Gem Chuttle", image: require("./images/Fishing/CommonFishGemChuttle.webp") },
+    { name: "Gildspindle", image: require("./images/Fishing/CommonFishGildspindle.webp") },
+    { name: "Golsac", image: require("./images/Fishing/CommonFishGolsac.webp") },
+    { name: "Gorrag", image: require("./images/Fishing/CommonFishGorrag.webp") },
+    { name: "Grand Sea Gel", image: require("./images/Fishing/CommonFishGrandSeaGel.webp") },
+    { name: "Green Jellyfish", image: require("./images/Fishing/CommonFishGreenJellyfish.gif") },
+    { name: "Greenleaf", image: require("./images/Fishing/CommonFishGreenleaf.webp") },
+    { name: "Greyleaf", image: require("./images/Fishing/CommonFishGreyleaf.webp") },
+    { name: "Gupp", image: require("./images/Fishing/CommonFishGupp.webp") },
+    { name: "Gutterpop", image: require("./images/Fishing/CommonFishGutterpop.webp") },
+    { name: "Hellfish", image: require("./images/Fishing/CommonFishHellfish.webp") },
+    { name: "Knucklehead", image: require("./images/Fishing/CommonFishKnucklehead.webp") },
+    { name: "Ladys Veil", image: require("./images/Fishing/CommonFishLadysVeil.webp") },
+    { name: "Laoma", image: require("./images/Fishing/CommonFishLaoma.webp") },
+    { name: "Lavaslig", image: require("./images/Fishing/CommonFishLavaslig.webp") },
+    { name: "Lydra", image: require("./images/Fishing/CommonFishLydra.webp") },
+    { name: "Marrowmunda", image: require("./images/Fishing/CommonFishMarrowmunda.webp") },
+    { name: "Mati", image: require("./images/Fishing/CommonFishMati.webp") },
+    { name: "Mneminite", image: require("./images/Fishing/CommonFishMneminite.webp") },
+    { name: "Morg", image: require("./images/Fishing/CommonFishMorg.webp") },
+    { name: "Mosspuggle", image: require("./images/Fishing/CommonFishMosspuggle.webp") },
+    { name: "Mucklip", image: require("./images/Fishing/CommonFishMucklip.webp") },
+    { name: "Okara-Kara", image: require("./images/Fishing/CommonFishOkara-Kara.webp") },
+    { name: "Ooglig", image: require("./images/Fishing/CommonFishOoglig.webp") },
+    { name: "Pendralin", image: require("./images/Fishing/CommonFishPendralin.webp") },
+    { name: "Pink Jellyfish", image: require("./images/Fishing/CommonFishPinkJellyfish.gif") },
+    { name: "Plasmella", image: require("./images/Fishing/CommonFishPlasmella.webp") },
+    { name: "Plasmified Gel", image: require("./images/Fishing/CommonFishPlasmifiedGel.webp") },
+    { name: "Plasmified Squibble", image: require("./images/Fishing/CommonFishPlasmifiedSquibble.webp") },
+    { name: "Plasmor", image: require("./images/Fishing/CommonFishPlasmor.webp") },
+    { name: "Pod Hermit", image: require("./images/Fishing/CommonFishPodHermit.webp") },
+    { name: "Pondpollo", image: require("./images/Fishing/CommonFishPondpollo.webp") },
+    { name: "Projelly", image: require("./images/Fishing/CommonFishProjelly.webp") },
+    { name: "Raggle", image: require("./images/Fishing/CommonFishRaggle.webp") },
+    { name: "Red Grendis", image: require("./images/Fishing/CommonFishRedGrendis.webp") },
+    { name: "Salornia", image: require("./images/Fishing/CommonFishSalornia.webp") },
+    { name: "Salt Urchin", image: require("./images/Fishing/CommonFishSaltUrchin.webp") },
+    { name: "Scradlug", image: require("./images/Fishing/CommonFishScradlug.webp") },
+    { name: "Scuffer", image: require("./images/Fishing/CommonFishScuffer.webp") },
+    { name: "Scutter", image: require("./images/Fishing/CommonFishScutter.webp") },
+    { name: "Scyllascion", image: require("./images/Fishing/CommonFishScyllascion.webp") },
+    { name: "Sea Criggle", image: require("./images/Fishing/CommonFishSeaCriggle.webp") },
+    { name: "Sea Gel", image: require("./images/Fishing/CommonFishSeaGel.webp") },
+    { name: "Seamare", image: require("./images/Fishing/CommonFishSeamare.webp") },
+    { name: "Servitor Lis", image: require("./images/Fishing/CommonFishServitorLis.webp") },
+    { name: "Shardfin", image: require("./images/Fishing/CommonFishShardfin.webp") },
+    { name: "Shell Hermit", image: require("./images/Fishing/CommonFishShellHermit.webp") },
+    { name: "Skurklin", image: require("./images/Fishing/CommonFishSkurklin.webp") },
+    { name: "Slavug", image: require("./images/Fishing/CommonFishSlavug.webp") },
+    { name: "Slig", image: require("./images/Fishing/CommonFishSlig.webp") },
+    { name: "Smelg", image: require("./images/Fishing/CommonFishSmelg.webp") },
+    { name: "Sorsha", image: require("./images/Fishing/CommonFishSorsha.webp") },
+    { name: "Spindlefin", image: require("./images/Fishing/CommonFishSpindlefin.webp") },
+    { name: "Spit Squittle", image: require("./images/Fishing/CommonFishSpitSquittle.webp") },
+    { name: "Splinterswim", image: require("./images/Fishing/CommonFishSplinterswim.webp") },
+    { name: "Squarb", image: require("./images/Fishing/CommonFishSquarb.webp") },
+    { name: "Squibble", image: require("./images/Fishing/CommonFishSquibble.webp") },
+    { name: "Squittle", image: require("./images/Fishing/CommonFishSquittle.webp") },
+    { name: "Stonewhal", image: require("./images/Fishing/CommonFishStonewhal.webp") },
+    { name: "Trout", image: require("./images/Fishing/CommonFishTrout.webp") },
+    { name: "Watertokk", image: require("./images/Fishing/CommonFishWatertokk.webp") },
+    { name: "Whitewing", image: require("./images/Fishing/CommonFishWhitewing.webp") },
+    { name: "Zephyr", image: require("./images/Fishing/CommonFishZephyr.gif") },
+    { name: "Flying Fish", image: require("./images/Fishing/CommonFlyingFish.gif") },
     { name: "Alvacore", image: require("./images/Fishing/CommonFishAlvacore.png") },
     { name: "Anchovy", image: require("./images/Fishing/CommonFishAnchovy.png") },
     { name: "Angler", image: require("./images/Fishing/CommonFishAngler.png") },
@@ -127,6 +210,12 @@ export const fishPools = [
     { name: "Woodskip", image: require("./images/Fishing/CommonFishWoodskip.png") },
   ],
   [
+    { name: "Chiton", image: require("./images/Fishing/RareFishChiton.webp") },
+    { name: "Goldfish", image: require("./images/Fishing/RareFishGoldfish.webp") },
+    { name: "Soulbelly", image: require("./images/Fishing/RareFishSoulbelly.webp") },
+    { name: "Starsailor", image: require("./images/Fishing/RareFishStarsailor.webp") },
+    { name: "Tearjerker", image: require("./images/Fishing/RareFishTearjerker.webp") },
+    { name: "Voidskate", image: require("./images/Fishing/RareFishVoidskate.webp") },
     { name: "Buizel", image: require("./images/Fishing/RareFishBuizel.png") },
     { name: "Clauncher", image: require("./images/Fishing/RareFishClauncher.png") },
     { name: "Magikarp", image: require("./images/Fishing/RareFishMagikarp.png") },
@@ -170,7 +259,23 @@ export type Catch = {
   enemy?: typeof encounters[number]; reward?: typeof prizes[number];
 };
 
-export function hook(roll = Math.random()): Catch {
+export type FishingMethod = "cast" | "rock" | "dynamite" | "spell";
+export function hook(roll = Math.random(), method: FishingMethod = "cast"): Catch {
+  if (method === "rock") {
+    if (roll < .8) return { tier: "Nothing", name: "Nothing this time", image: require("./images/Fishing/FishRockThrow.gif"), difficulty: 0, message: "The rock skips across the water, but nothing bites." };
+    const rarity = roll < .99 ? 0 : 1;
+    return { tier: rarity ? "Rare" : "Common", difficulty: rarity, ...pick(fishPools[rarity]) };
+  }
+  // Map each method's weighted outcomes to the existing catch table.
+  if (method === "dynamite" || method === "spell") {
+    const weights = method === "dynamite" ? [38, 20, 23, 12, 6, 1] : [33, 7, 26.5, 24, 8, 1.5];
+    const starts = [0, .53, .58, .81, .93, .99];
+    const widths = [.53, .05, .23, .12, .06, .01];
+    let remaining = roll * 100;
+    let index = 0;
+    while (index < weights.length - 1 && remaining >= weights[index]) remaining -= weights[index++];
+    roll = starts[index] + (remaining / weights[index]) * widths[index];
+  }
   if (roll >= .99) return { tier: "Mythic", name: "Mystery Box", image: box, difficulty: 3, reward: pick(prizes) };
   if (roll >= .53 && roll < .58) {
     const item = pick(surprises);

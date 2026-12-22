@@ -1,15 +1,52 @@
 .page {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   box-sizing: border-box;
   padding: 5rem 1rem 2rem;
   color: #f2fffc;
   text-align: center;
-  background: radial-gradient(ellipse at top, #136979, #06293e 50%, #051323);
+  background: radial-gradient(ellipse at 50% 0, #0a3443 0%, #03101b 35%, #010408 70%, #000 100%);
+  background-attachment: fixed;
 }
+.page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+.page[data-battle="active"]::before { opacity: 1; }
 .panel { max-width: 620px; margin: auto; }
 .kicker { color: #7ef8da; text-transform: uppercase; letter-spacing: .17em; font-size: .8rem; font-weight: bold; }
 .panel h1 { font-size: clamp(2rem, 6vw, 3.4rem); margin: .35rem 0; }
 .panel p { line-height: 1.5; margin: .7rem auto; }
+.showcase {
+  --spotlight: 116, 217, 218;
+  position: relative;
+  isolation: isolate;
+  padding: .8rem 0 1.6rem;
+  margin: .5rem auto;
+}
+.showcase[data-tier="Common"] { --spotlight: 116, 245, 177; }
+.showcase[data-tier="Rare"] { --spotlight: 91, 174, 255; }
+.showcase[data-tier="Legendary"] { --spotlight: 255, 205, 87; }
+.showcase[data-tier="Mythic"] { --spotlight: 210, 132, 255; }
+.showcase[data-tier="Surprise"] { --spotlight: 255, 160, 100; }
+.showcase[data-tier="Encounter"] { --spotlight: 255, 101, 123; }
+.showcase[data-tier="Nothing"] { --spotlight: 149, 170, 185; }
+.showcase::before, .showcase::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.showcase::before {
+  inset: 0 5%;
+  background: radial-gradient(ellipse at 50% 62%, rgba(var(--spotlight), .3), rgba(var(--spotlight), .09) 40%, transparent 68%);
+}
+.showcase::after {
+  left: 18%; right: 18%; bottom: .4rem; height: 1.8rem;
+  background: radial-gradient(ellipse, rgba(var(--spotlight), .5), rgba(var(--spotlight), .13) 45%, transparent 72%);
+}
 .portrait { display: block; width: 80%; height: clamp(110px, 26vh, 250px); object-fit: contain; margin: 1rem auto; filter: drop-shadow(0 12px 18px #00152299); }
 .cast { border-radius: 3rem; background: #79f5d1; color: #042d39; padding: 1rem 3rem; font-family: inherit; font-size: 1.15rem; font-weight: bold; border: 0; margin: 1rem auto; cursor: pointer; }
 .cast:hover { background: #baffed; }
@@ -21,7 +58,7 @@
   border: 2px solid #89edff85; border-radius: 24px;
   background: repeating-linear-gradient(0deg, transparent 0 9.7%, #b4faff16 9.7% 10%),
     linear-gradient(115deg, transparent 15%, #fff1 15% 20%, transparent 20% 27%, #fff1 27% 29%, transparent 29%),
-    linear-gradient(#42c9ce, #08739c 37%, #07335c 75%, #071a37);
+    linear-gradient(#167c8d, #07354a 37%, #020e1d 75%, #000208);
   box-shadow: inset 0 0 28px #001d3855, 0 15px 40px #00112455;
 }
 .water * { pointer-events: none; position: absolute; }
@@ -54,3 +91,26 @@
 .target img { width: 42px; height: 42px; object-fit: contain; }
 .target[aria-pressed=true] { border-color: #79f5d1; color: #79f5d1; }
 .target:disabled { opacity: .6; cursor: default; }
+.methods, .battleMenu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin: 1rem 0; }
+.methods button, .battleMenu button, .mercy button { border: 2px solid #f4b54c; color: #ffdc93; background: #07111e; font: inherit; padding: .7rem 1rem; cursor: pointer; }
+.methods .cast { border-radius: 0; margin: 0; font-size: 1rem; font-weight: normal; }
+.methods button:disabled { opacity: .5; cursor: not-allowed; }
+.battleMenu button[aria-pressed=true] { color: #07111e; background: #f4b54c; }
+.mercy { border: 2px solid white; padding: 1rem; }
+.mercy input { width: 5rem; padding: .4rem; margin-left: .5rem; font: inherit; }
+.mercy button { display: block; width: 100%; text-align: left; margin-top: .5rem; }
+.mercy button:disabled { opacity: .5; cursor: not-allowed; }
+
+.panel button:disabled { opacity: .5; cursor: not-allowed; }
+.methods button:hover:not(:disabled), .battleMenu button:hover:not(:disabled), .mercy button:hover:not(:disabled) { background: #342610; }
+.mercy button[aria-pressed=true] { border-color: #fff; background: #342610; }
+.mercy form { margin-top: 1rem; }
+
+.mercy input[type=checkbox] { width: auto; margin: 0 .4rem 0 0; }
+
+.pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .8rem; }
+.pagination button { border: 1px solid #f4b54c; color: #ffdc93; background: #07111e; font: inherit; padding: .5rem; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page::before { transition: none; }
+}

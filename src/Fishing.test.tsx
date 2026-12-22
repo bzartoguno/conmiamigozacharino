@@ -1,4 +1,5 @@
-import { Profiler } from "react";
+import { flushSync } from "react-dom";
+import { Profiler, StrictMode } from "react";
 import { Terrarium, swim } from "./Terrarium";
 import { setCookie } from "./cookies";
 import { act, fireEvent, render, screen } from "@testing-library/react";
@@ -6,6 +7,12 @@ import { Fishing } from "./FishingPage";
 import { advance, fightTable, pickEncounter, fishPools, hook, prizes, startRound } from "./fishingGame";
 import { encounters, enemyTurn } from "./fishingEncounters";
 
+function clickReady(element: HTMLElement) {
+  act(() => { jest.advanceTimersByTime(1000); });
+  fireEvent.click(element);
+}
+
+beforeEach(() => { jest.useFakeTimers(); });
 afterEach(() => { jest.restoreAllMocks(); jest.useRealTimers(); });
 
 test("repeated casts animate without React updates or leftover frames", () => {
@@ -17,7 +24,7 @@ test("repeated casts animate without React updates or leftover frames", () => {
     <Fishing onBack={jest.fn()} />
   </Profiler>);
   for (let i = 0; i < 30; i++) {
-    fireEvent.click(screen.getByText(i ? "Cast again" : "Cast line"));
+    clickReady(screen.getByText(i ? "Cast again" : "Cast line"));
     renderCount.mockClear();
     act(() => { jest.advanceTimersByTime(500); });
     expect(renderCount).not.toHaveBeenCalled();
@@ -27,7 +34,7 @@ test("repeated casts animate without React updates or leftover frames", () => {
     act(() => { jest.advanceTimersByTime(1000); });
     expect(frames).not.toHaveBeenCalled();
   }
-  fireEvent.click(screen.getByText("Cast again"));
+  clickReady(screen.getByText("Cast again"));
   unmount();
   frames.mockClear();
   act(() => { jest.advanceTimersByTime(1000); });
@@ -41,7 +48,7 @@ function landCatch(roll: number, enemyIndex = 2) {
   const enemy = encounters[enemyIndex];
   const start = fightTable.filter(entry => entry.enemy.cr < enemy.cr).reduce((sum, entry) => sum + entry.weight, 0);
   random.mockReturnValueOnce(roll).mockReturnValueOnce((start + .1) / 100);
-  fireEvent.click(screen.getByText("Cast line"));
+  clickReady(screen.getByText("Cast line"));
   const water = screen.getByRole("button", {name: "Lift bobber"});
   for (let i = 0; i < 15 && water.isConnected; i++) {
     fireEvent.keyDown(water, {key: " "});
@@ -53,7 +60,7 @@ function landCatch(roll: number, enemyIndex = 2) {
 test.each([.995, .87])("tapping lands a special catch at roll %s", roll => {
   landCatch(roll);
   expect(screen.getByText(roll > .99 ? "Mystery Box" : "Duke Fishron")).toBeInTheDocument();
-  expect(screen.getByText(roll > .99 ? /Legendary · / : /Sharknado/)).toBeInTheDocument();
+  expect(screen.getByText(roll > .99 ? /Legendary · / : /270 \/ 270 HP/)).toBeInTheDocument();
 });
 
 test("recasting unlocks one second after landing a catch", () => {
@@ -67,29 +74,32 @@ test("recasting unlocks one second after landing a catch", () => {
 
 function deal(amount: number) {
   fireEvent.change(screen.getByLabelText("Damage dealt"), {target: {value: String(amount)}});
-  fireEvent.click(screen.getByText("Fight"));
+  clickReady(screen.getByText("Fight"));
 }
 
 test("a surviving enemy responds, then drops loot only on defeat", () => {
   landCatch(.87);
+  expect(screen.getByRole("main")).toHaveAttribute("data-battle", "active");
   deal(269);
   expect(screen.getByText("1 / 270 HP")).toBeInTheDocument();
   expect(screen.getAllByText(/To hit with advantage.*11 \+ 13 = 24/)).toHaveLength(2);
   expect(screen.getAllByText("Does a 24 hit you?")).toHaveLength(2);
-  fireEvent.click(screen.getAllByText("Hit")[0]);
+  clickReady(screen.getAllByText("Hit")[0]);
   expect(screen.getByText("Fight")).toBeDisabled();
-  fireEvent.click(screen.getByText("Miss"));
+  clickReady(screen.getByText("Miss"));
+  act(() => { jest.advanceTimersByTime(1000); });
   expect(screen.getByText("Fight")).toBeEnabled();
   expect(screen.getByText("Flee")).toBeInTheDocument();
   expect(screen.queryByText("Cast again")).toBeNull();
   deal(10);
   expect(screen.getByText("0 / 270 HP")).toBeInTheDocument();
+  expect(screen.getByRole("main")).toHaveAttribute("data-battle", "inactive");
   expect(screen.getAllByText(/^Very Rare ·/)).toHaveLength(2);
   expect(screen.getAllByText(/^Rare ·/)).toHaveLength(2);
   expect(screen.queryByText("Fight")).toBeNull();
   expect(screen.getByText("Cast again")).toBeDisabled();
   act(() => { jest.advanceTimersByTime(1000); });
-  fireEvent.click(screen.getByText("Cast again"));
+  clickReady(screen.getByText("Cast again"));
   expect(screen.getByText("Fish on!")).toBeInTheDocument();
 });
 
@@ -97,7 +107,8 @@ test("fleeing returns to the dock without loot", () => {
   landCatch(.87);
   deal(0);
   expect(screen.getByText(/Turn 1/)).toBeInTheDocument();
-  fireEvent.click(screen.getByText("Flee"));
+  clickReady(screen.getByText("Flee"));
+  expect(screen.getByRole("main")).toHaveAttribute("data-battle", "inactive");
   expect(screen.getByText("Cast again")).toBeDisabled();
   expect(screen.queryByText("Victory!")).toBeNull();
 });
@@ -140,7 +151,7 @@ test("recasting cycles the bobbers and keeps the catch hidden", () => {
   jest.useFakeTimers();
   jest.spyOn(Math, "random").mockReturnValue(.5);
   render(<Fishing onBack={jest.fn()} />);
-  fireEvent.click(screen.getByText("Cast line"));
+  clickReady(screen.getByText("Cast line"));
   expect(screen.getByRole("button", {name: "Lift bobber"})).toHaveFocus();
   for (const suffix of ["", "2", "3", ""]) {
     const images = screen.getByRole("button", {name: "Lift bobber"}).querySelectorAll("img");
@@ -149,7 +160,7 @@ test("recasting cycles the bobbers and keeps the catch hidden", () => {
     act(() => { jest.advanceTimersByTime(9000); });
     expect(screen.getByText("It got away!")).toBeInTheDocument();
     act(() => { jest.advanceTimersByTime(1000); });
-    fireEvent.click(screen.getByText("Cast again"));
+    clickReady(screen.getByText("Cast again"));
   }
 });
 
@@ -162,14 +173,14 @@ test("Wing Strike asks about the modified total and rolls damage only on hit", (
   expect(screen.queryByText(/damage · bludgeoning/)).toBeNull();
   random.mockReturnValueOnce(0).mockReturnValueOnce(.125).mockReturnValueOnce(.25)
     .mockReturnValueOnce(.375).mockReturnValueOnce(.5);
-  fireEvent.click(screen.getAllByText("Hit")[0]);
+  clickReady(screen.getAllByText("Hit")[0]);
   expect(screen.getByText(/You take 23 damage · bludgeoning .* = 14 · necrotic .* = 9/)).toBeInTheDocument();
-  fireEvent.click(screen.getByText("Miss"));
+  clickReady(screen.getByText("Miss"));
   expect(screen.getByText(/The attack misses you/)).toBeInTheDocument();
 });
 
 test("named catches match their images and each Pokémon has four actions", () => {
-  expect(fishPools.map(pool => pool.length)).toEqual([62, 10, 9]);
+  expect(fishPools.map(pool => pool.length)).toEqual([145, 16, 9]);
   for (const fish of fishPools.flat()) {
     expect(fish.image.replace(/_/g, "")).toContain(fish.name.replace(/ /g, ""));
   }
@@ -188,8 +199,9 @@ test("natural 20 doubles the entire hit and natural 1 misses without prompts", (
   expect(screen.getByText(/natural 1, automatic miss/)).toBeInTheDocument();
   expect(screen.queryByText("Hit")).toBeNull();
   expect(screen.getByText("Save")).toBeInTheDocument();
-  fireEvent.click(screen.getByText("Save"));
+  clickReady(screen.getByText("Save"));
   expect(screen.getByText(/You avoid the effect/)).toBeInTheDocument();
+  act(() => { jest.advanceTimersByTime(1000); });
   expect(screen.getByText("Fight")).toBeEnabled();
 });
 
@@ -200,8 +212,9 @@ test.each(["Save", "Fail"])("a %s resolves the original saving throw damage", ch
   deal(1);
   expect(screen.getByText(/DC 13 Dex save · 5 acid damage/)).toBeInTheDocument();
   expect(screen.getByText("Fight")).toBeDisabled();
-  fireEvent.click(screen.getByText(choice));
+  clickReady(screen.getByText(choice));
   expect(screen.getByText(choice === "Save" ? /Saved! You take 2 damage/ : /Failed. You take 5 damage. You fall prone/)).toBeInTheDocument();
+  act(() => { jest.advanceTimersByTime(1000); });
   expect(screen.getByText("Fight")).toBeEnabled();
 });
 
@@ -209,14 +222,14 @@ test("a full terrarium replaces only the chosen resident and remembers it", () =
   setCookie("fishingTerrarium", encodeURIComponent(JSON.stringify(fishPools[1].slice(0,5).map(f => f.name))));
   const caught = { ...fishPools[2][0], tier: "Legendary", difficulty: 2 };
   const first = render(<Terrarium caught={caught} />);
-  fireEvent.click(screen.getByText("Add to terrarium"));
-  fireEvent.click(screen.getByText("Cancel"));
-  fireEvent.click(screen.getByText("Add to terrarium"));
-  fireEvent.click(screen.getByText("2. " + fishPools[1][1].name));
+  clickReady(screen.getByText("Add to terrarium"));
+  clickReady(screen.getByText("Cancel"));
+  clickReady(screen.getByText("Add to terrarium"));
+  clickReady(screen.getByText("2. " + fishPools[1][1].name));
   expect(screen.queryByText("Add to terrarium")).toBeNull();
   first.unmount();
   render(<Terrarium caught={caught} />);
-  fireEvent.click(screen.getByText("Add to terrarium"));
+  clickReady(screen.getByText("Add to terrarium"));
   expect(screen.getByText("2. " + caught.name)).toBeInTheDocument();
   expect(screen.getByText("Terrarium (5/5)")).toBeInTheDocument();
   setCookie("fishingTerrarium", "", -1);
@@ -284,11 +297,11 @@ test("swarm target buttons direct damage to separate health bars", () => {
   deal(7);
   expect(screen.getByText("5 / 12 HP")).toBeInTheDocument();
   expect(screen.getByText("12 / 12 HP")).toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button", {name: /#2 Crab Swarm/}));
-  screen.getAllByText("Miss").forEach(button => fireEvent.click(button));
+  clickReady(screen.getByRole("button", {name: /#2 Crab Swarm/}));
+  screen.getAllByText("Miss").forEach(button => clickReady(button));
   deal(12);
   expect(screen.getByText("0 / 12 HP")).toBeInTheDocument();
-  fireEvent.click(screen.getByText("Miss"));
+  clickReady(screen.getByText("Miss"));
   deal(5);
   expect(screen.getByText("No loot from swarm crabs.")).toBeInTheDocument();
 });
@@ -303,4 +316,88 @@ test("fight chances decrease with CR while all encounters remain reachable", () 
   expect(counts.get("Primal Kyogre")).toBe(5);
   expect(counts.size).toBe(encounters.length);
   expect(Array.from(counts.values())).toEqual([300,220,150,100,80,50,40,25,20,10,5]);
+});
+
+
+test("investigation consumes a turn and reveals the stat block only on success", () => {
+  landCatch(.87, 1);
+  expect(screen.queryByText("Slime stat block")).toBeNull();
+  clickReady(screen.getByRole("button", { name: /Investigate/ }));
+  expect(screen.getByText(/Investigate Slime · DC 11/)).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("Check total"), { target: { value: "11" } });
+  clickReady(screen.getByRole("button", { name: "Investigate" }));
+  expect(screen.getByText("Slime stat block")).toBeInTheDocument();
+  expect(screen.getByText(/Turn 1/)).toBeInTheDocument();
+  expect(screen.getByText(/Pseudopod.*To hit/)).toBeInTheDocument();
+});
+
+test("mercy choices hide thresholds and request the selected skill", () => {
+  landCatch(.87, 1);
+  clickReady(screen.getByRole("button", { name: /♥ Mercy/ }));
+  expect(screen.queryByText(/DC 15/)).toBeNull();
+  clickReady(screen.getByRole("button", { name: /Attempt to pet it · Animal Handling/ }));
+  fireEvent.change(screen.getByLabelText("Animal Handling total"), { target: { value: "15" } });
+  clickReady(screen.getByRole("button", { name: "Attempt mercy" }));
+  expect(screen.getByText("Spared!")).toBeInTheDocument();
+  expect(screen.getByRole("main")).toHaveAttribute("data-battle", "inactive");
+  expect(screen.queryByText(/vs DC/)).toBeNull();
+});
+
+test("new mercy costs require confirmation and success spares without loot", () => {
+  landCatch(.87, 3);
+  clickReady(screen.getByRole("button", { name: /♥ Mercy/ }));
+  clickReady(screen.getByRole("button", { name: /Cast a healing spell/ }));
+  fireEvent.change(screen.getByLabelText("Luck total"), { target: { value: "20" } });
+  act(() => { jest.advanceTimersByTime(1000); });
+  expect(screen.getByText("Attempt mercy")).toBeDisabled();
+  fireEvent.click(screen.getByRole("checkbox"));
+  clickReady(screen.getByText("Attempt mercy"));
+  expect(screen.getByText("Spared!")).toBeInTheDocument();
+  expect(screen.getByRole("main")).toHaveAttribute("data-battle", "inactive");
+  expect(screen.getByText("No loot was dropped.")).toBeInTheDocument();
+  expect(screen.getByText("Mercy reward: 714 coins.")).toBeInTheDocument();
+});
+
+test("a failed royal bow consumes a turn but the Queen holds her attack", () => {
+  landCatch(.87, 8);
+  clickReady(screen.getByRole("button", { name: /♥ Mercy/ }));
+  clickReady(screen.getByRole("button", { name: /Formally bow/ }));
+  fireEvent.change(screen.getByLabelText("History total"), { target: { value: "1" } });
+  clickReady(screen.getByText("Attempt mercy"));
+  expect(screen.getByText("Queen Crab holds its attack.")).toBeInTheDocument();
+  expect(screen.queryByText("Hit")).toBeNull();
+  expect(screen.queryByText("Save")).toBeNull();
+  expect(screen.queryByText("Spared!")).toBeNull();
+});
+
+
+test.each([
+  ["Cast line", "Fish on!"],
+  ["Rock throw", "Nothing this time"],
+  ["Dynamite", "Surprise"],
+  ["Spell", "Rare"]
+])("%s works after the cooldown even with an intervening event flush", (label, result) => {
+  jest.spyOn(Math, "random").mockReturnValue(.5);
+  render(<StrictMode><Fishing onBack={jest.fn()} /></StrictMode>);
+  const button = screen.getByRole("button", { name: label });
+  expect(button).toBeDisabled();
+  act(() => { jest.advanceTimersByTime(1000); });
+  button.addEventListener("click", () => flushSync(() => {}));
+  fireEvent.click(button);
+  expect(screen.getByText(result)).toBeInTheDocument();
+});
+
+test("combat keeps working and turn numbers keep increasing after history rolls over", () => {
+  landCatch(.87, 9);
+  (Math.random as jest.Mock).mockReturnValue(0); // Soul Stealer Crab automatically misses.
+  for (let i = 0; i < 70; i++) deal(0);
+  expect(screen.getByRole("heading", { name: "Turn 70 · You dealt 0 damage." })).toBeInTheDocument();
+  const history = screen.getByText("Earlier turns").parentElement as HTMLDetailsElement;
+  expect(history.querySelectorAll("details")).toHaveLength(0);
+  act(() => { history.open = true; fireEvent(history, new Event("toggle")); });
+  expect(screen.getByText("Turn 21 · You dealt 0 damage.")).toBeInTheDocument();
+  expect(screen.queryByText("Turn 20 · You dealt 0 damage.")).toBeNull();
+  deal(0);
+  expect(screen.getByRole("heading", { name: "Turn 71 · You dealt 0 damage." })).toBeInTheDocument();
+  expect(screen.queryByText("Turn 21 · You dealt 0 damage.")).toBeNull();
 });

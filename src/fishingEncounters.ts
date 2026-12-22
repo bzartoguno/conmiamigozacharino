@@ -34,7 +34,7 @@ export function equip(enemy: Enemy): Enemy {
 
 export const encounters: Enemy[] = [
   {
-    name: "Shadow Lugia", image: require("./images/Fishing/FishFightShadowLugia.png"), type: "Huge monstrosity", cr: 19,
+    name: "Shadow Lugia", image: require("./images/Fishing/FishFightShadowLugia.gif"), type: "Huge monstrosity", cr: 19,
     ac: 21, hp: 315, speed: "20 ft, fly 120 ft, swim 80 ft", scores: [26,18,24,18,22,20],
     defenses: "Dex +10, Wis +12, Cha +11 • Resists cold and psychic • Immune to necrotic and frightened",
     trait: "Shadow Sky. At the start of each of Lugia’s turns, enemies within 20 ft take 7 (2d6) necrotic damage.",
@@ -45,7 +45,7 @@ export const encounters: Enemy[] = [
     legendary: { name: "Shadow Down", dc: "DC 19 Wis", damage: "", effect: "You lose 2 AC until the end of Lugia’s next turn. This cannot stack." }
   },
   {
-    name: "Slime", image: require("./images/Fishing/FishFightSlime.png"), type: "Small ooze", cr: 2,
+    name: "Slime", image: require("./images/Fishing/FishFightSlime.gif"), type: "Small ooze", cr: 2,
     ac: 12, hp: 45, speed: "20 ft, climb 20 ft, swim 20 ft", scores: [14,10,16,1,6,2],
     defenses: "Con +5 • Resists acid • Immune to prone and blinded • Blindsight 60 ft",
     trait: "Amorphous. Can squeeze through a 1-inch gap. A creature that touches the slime takes 3 (1d6) acid once per turn.",
@@ -84,7 +84,7 @@ export const encounters: Enemy[] = [
     legendary: { name: "Undertow", dc: "DC 22 Str", damage: "4d6 bludgeoning", effect: "You’re pulled 15 ft closer." }
   },
   {
-    name: "Kyogre", image: require("./images/Fishing/FishFightKyogre.png"),
+    name: "Kyogre", image: require("./images/Fishing/FishFightKyogre.gif"),
     type: "Gargantuan monstrosity", cr: 18, hp: 300, ac: 20,
     speed: "fly 60 ft, swim 120 ft", scores: [26,14,24,16,22,20],
     defenses: "Resists cold and lightning • Immune to prone",
@@ -98,7 +98,7 @@ export const encounters: Enemy[] = [
     legendary: { name: "Riptide", dc: "DC 20 Str", damage: "4d6 bludgeoning", effect: "You’re pulled 15 ft." }
   },
   {
-    name: "Primal Kyogre", image: require("./images/Fishing/FishFightPrimalKyogre.png"),
+    name: "Primal Kyogre", image: require("./images/Fishing/FishFightPrimalKyogre.gif"),
     type: "Gargantuan monstrosity", cr: 22, hp: 410, ac: 22,
     speed: "fly 60 ft, swim 120 ft", scores: [30,16,28,18,24,22],
     defenses: "Resists cold and lightning • Immune to prone",
@@ -112,10 +112,10 @@ export const encounters: Enemy[] = [
     legendary: { name: "Riptide", dc: "DC 22 Str", damage: "4d6 bludgeoning", effect: "You’re pulled 15 ft." }
   },
   {
-    name: "Crab Swarm", image: require("./images/Fishing/FishFightCrabSwarm.webp"),
+    name: "Crab Swarm", image: require("./images/Fishing/FishFightCrabSwarm.gif"),
     type: "Medium swarm of beasts", cr: 3, hp: 12, ac: 10,
     speed: "30 ft, swim 30 ft", scores: [16,14,16,8,12,8],
-    defenses: "Resists slashing", trait: "Swarm. Surviving a hit that takes this crab below 6 HP summons another crab once. No loot.",
+    defenses: "Resists slashing", trait: "Swarm. Every damaging hit this swarm survives below 6 HP summons another swarm, with no spawn limit. No loot.",
     moves: [move(strike("Pincer", 5, "1d6 piercing"))]
   },
   {
@@ -127,14 +127,14 @@ export const encounters: Enemy[] = [
     special: { name: "Tidal Slam", dc: "DC 17 Str", damage: "8d8 bludgeoning", effect: "You fall prone." }
   },
   {
-    name: "Soul Stealer Crab", image: require("./images/Fishing/FishFightSoulStealerCrab.webp"),
+    name: "Soul Stealer Crab", image: require("./images/Fishing/FishFightSoulStealerCrab.gif"),
     type: "Large monstrosity", cr: 9, hp: 12, ac: 10,
     speed: "30 ft, swim 30 ft", scores: [20,14,16,8,12,8],
     defenses: "Resists slashing", trait: "Soul Anchor. Immune to being frightened.",
     moves: [move(strike("Soul Steal", -6, "999 necrotic"))]
   },
   {
-    name: "Tinker Crab", image: require("./images/Fishing/FishFightTinkerCrab.png"),
+    name: "Tinker Crab", image: require("./images/Fishing/FishFightTinkerCrab.gif"),
     type: "Large monstrosity", cr: 5, hp: 85, ac: 16,
     speed: "30 ft, swim 30 ft", scores: [18,14,16,8,12,8],
     defenses: "Resists slashing", trait: "Insulated Shell. Resists lightning.",

@@ -1,8 +1,13 @@
+import { BattleHistory, useBattleHistory } from "./FishingBattleHistory";
+import { EnemyRoster } from "./FishingEnemyRoster";
+import { BattleResponse } from "./FishingBattleResponse";
 import { applyDamage, battleLoot, counterattack, fighter } from "./fishingBattle";
+import { FishingActions, FishingActionButton, FishingActionForm } from "./FishingActions";
 import { Terrarium } from "./Terrarium";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BackButton } from "./BackButton";
-import { advance, Catch, hook, startRound, victoryLoot } from "./fishingGame";
+import { advance, Catch, FishingMethod, hook, startRound, victoryLoot } from "./fishingGame";
+import { mercyOptions, mercyOutcome } from "./fishingMercy";
 import { rollDamage, savingThrow, saveResult } from "./fishingEncounters";
 import bobber from "./images/Fishing/FishBobber.png";
 import bobber2 from "./images/Fishing/FishBobber2.png";
@@ -14,123 +19,180 @@ const bobbers = [bobber, bobber2, bobber3];
 
 type Enemy = NonNullable<Catch["enemy"]>;
 
-function CastButton({ cast, first = false }: { cast: () => void; first?: boolean }) {
-  const [ready, setReady] = useState(first);
-  useEffect(() => {
-    if (first) return;
-    const timer = window.setTimeout(() => setReady(true), 1000);
-    return () => window.clearTimeout(timer);
-  }, [first]);
-  return <button className={styles.cast} disabled={!ready} onClick={cast}>
-    {first ? "Cast line" : "Cast again"}
-  </button>;
+function FishingMethods({ cast, first = false }: { cast: (method?: FishingMethod) => void; first?: boolean }) {
+  return <div className={styles.methods} role="group" aria-label="Fishing methods">
+    <FishingActionButton onClick={() => cast("cast")}>{first ? "Cast line" : "Cast again"}</FishingActionButton>
+    <FishingActionButton onClick={() => cast("rock")}>Rock throw</FishingActionButton>
+    <FishingActionButton onClick={() => cast("dynamite")}>Dynamite</FishingActionButton>
+    <FishingActionButton onClick={() => cast("spell")}>Spell</FishingActionButton>
+  </div>;
 }
 
-function Battle({ enemy, flee, cast }: { enemy: Enemy; flee: () => void; cast: () => void }) {
+function Battle({ enemy, flee, cast, onComplete }: { enemy: Enemy; flee: () => void; cast: (method?: FishingMethod) => void; onComplete: () => void }) {
   const [group, setGroup] = useState(() => [fighter(enemy)]);
   const [target, setTarget] = useState(0);
   const alive = group.some(member => member.hp > 0);
   const [damage, setDamage] = useState("");
-  const [turns, setTurns] = useState<ReturnType<typeof counterattack>[]>([]);
+  const [menu, setMenu] = useState<"fight" | "mercy" | "investigate">("fight");
+  const [yieldPoints, setYieldPoints] = useState<Record<number, number>>({});
+  const [hasMercyCost, setHasMercyCost] = useState(false);
+  const [mercyChoice, setMercyChoice] = useState<number>();
+  const [mercyRoll, setMercyRoll] = useState("");
+  const [mercyMessage, setMercyMessage] = useState("");
+  const [coins, setCoins] = useState(0);
+  const [investigationRoll, setInvestigationRoll] = useState("");
+  const [investigated, setInvestigated] = useState<Record<number, boolean>>({});
+  const [investigationMessage, setInvestigationMessage] = useState("");
+  const { turns, turnNumber, addTurn, updateLatest } = useBattleHistory();
   const [loot, setLoot] = useState<ReturnType<typeof victoryLoot>>([]);
   const latest = turns[0];
   const pending = latest?.rolls.some(roll => !roll.result) || latest?.saves.some(save => !save.result);
 
-  function answer(index: number, result: "Hit" | "Miss") {
+  const answer = useCallback((index: number, result: "Hit" | "Miss") => {
     const chosen = latest.rolls[index];
     const outcome = result === "Hit" ? "You take " + rollDamage(chosen.attack, chosen.critical) : "The attack misses you. You take no damage.";
     const rolls = latest.rolls.map((roll, i) => i === index ? { ...roll, result: outcome } : roll);
     const saves = result === "Hit" && chosen.attack.onHit
       ? [...latest.saves, savingThrow(chosen.attack.onHit)] : latest.saves;
-    setTurns([{ ...latest, rolls, saves }, ...turns.slice(1)]);
-  }
+    updateLatest({ ...latest, rolls, saves });
+  }, [latest, updateLatest]);
 
-  function answerSave(index: number, success: boolean) {
+  const answerSave = useCallback((index: number, success: boolean) => {
     const saves = latest.saves.map((save, i) =>
       i === index ? { ...save, result: saveResult(save, success) } : save);
-    setTurns([{ ...latest, saves }, ...turns.slice(1)]);
-  }
+    updateLatest({ ...latest, saves });
+  }, [latest, updateLatest]);
 
   function fight(event: React.FormEvent) {
     event.preventDefault();
     const amount = Number(damage);
     if (pending || !alive || !damage || !Number.isSafeInteger(amount) || amount < 0) return;
+    setMercyMessage("");
+    setInvestigationMessage("");
+    setMercyChoice(undefined);
+    setHasMercyCost(false);
+    setMercyRoll("");
     const next = applyDamage(group, target, amount);
     const survivor = next.findIndex(member => member.hp > 0);
     setDamage("");
     if (survivor === -1) {
       setLoot(battleLoot(next));
+      onComplete();
     } else {
       if (!next[target].hp) setTarget(survivor);
-      setTurns([counterattack(next, target, amount), ...turns]);
+      addTurn(counterattack(next, target, amount));
     }
     setGroup(next);
   }
 
+
+  function investigate(event: React.FormEvent) {
+    event.preventDefault();
+    const total = Number(investigationRoll);
+    if (pending || investigationRoll.trim() === "" || !Number.isSafeInteger(total)) return;
+    setMercyMessage("");
+    const foe = group[target].enemy;
+    const dc = 10 + Math.floor(foe.cr / 2);
+    const success = total >= dc;
+    if (success) setInvestigated(previous => ({ ...previous, [target]: true }));
+    setInvestigationMessage(success
+      ? `You investigated ${foe.name}: ${total} vs DC ${dc}. Its stat block is now available.`
+      : `You couldn't learn more about ${foe.name}: ${total} vs DC ${dc}.`);
+    setInvestigationRoll("");
+    const next = group.map(member => ({ ...member }));
+    addTurn({ ...counterattack(next, target, 0), playerAction: `You investigated ${foe.name}. ${success ? "Success!" : "You learned nothing new."}` });
+    setGroup(next);
+  }
+
+  function showMercy(option: ReturnType<typeof mercyOptions>[number]) {
+    const roll = Number(mercyRoll);
+    if (pending || !alive || (option.cost && !hasMercyCost) || !Number.isSafeInteger(roll) || mercyRoll.trim() === "") return;
+    setMercyRoll("");
+    const success = roll >= option.dc;
+    const progress = Math.min(100, (yieldPoints[target] || 0) + (success ? option.yield : 0));
+    setYieldPoints({ ...yieldPoints, [target]: progress });
+    setMercyMessage(mercyOutcome(group[target].enemy.name, option, success, progress));
+    setMercyChoice(undefined);
+    setHasMercyCost(false);
+    let next = group.map(member => ({ ...member }));
+    if (progress === 100) {
+      const spared = next[target];
+      spared.hp = 0;
+      spared.spared = true;
+      setCoins(value => Math.min(800, value + (1 + Math.floor(Math.random() * 100)) * spared.enemy.cr));
+      if (spared.enemy.name === "Queen Crab") next = next.map(member => ({ ...member, hp: 0, spared: true }));
+    }
+    const survivor = next.findIndex(member => member.hp > 0);
+    if (survivor < 0) {
+      setLoot(battleLoot(next));
+      onComplete();
+    }
+    else {
+      if (!next[target].hp) setTarget(survivor);
+      const holds = success ? option.holdOnSuccess : option.holdAttack;
+      const response = counterattack(next, target, 0, !!holds);
+      if (!response.action) response.action = next[target].enemy.name + " holds its attack.";
+      addTurn({ ...response, playerAction: `Mercy: ${option.label} (${option.skill}). ${mercyOutcome(group[target].enemy.name, option, success, progress)}` });
+    }
+    setGroup(next);
+  }
+
+  const selectTarget = useCallback((index: number) => {
+    setTarget(index);
+    setMercyChoice(undefined);
+    setMercyRoll("");
+    setHasMercyCost(false);
+  }, []);
+
   return <>
     <article className={styles.stats}>
-      {group.map(({ enemy: foe, hp }, i) => <div key={i}>
-        {group.length > 1 && <button type="button" className={styles.target}
-          aria-pressed={alive && target === i} disabled={!hp} onClick={() => setTarget(i)}>
-          <img alt="" src={foe.image} /> #{i + 1} {foe.name} · {hp ? target === i ? "Targeted" : "Target" : "Defeated"}
-        </button>}
-        <strong aria-live="polite">{hp} / {foe.hp} HP</strong> · AC {foe.ac}
-        {foe.weapon && <span> · {foe.weapon.name}</span>}
-        <progress className={styles.health} aria-label={foe.name + " " + (i + 1) + " health"} max={foe.hp} value={hp} />
-      </div>)}
+      <EnemyRoster group={group} target={target} selectTarget={selectTarget} />
       {alive ? <>
-        <form className={styles.combat} onSubmit={fight}>
+        <div className={styles.battleMenu} role="group" aria-label="Battle actions">
+          <FishingActionButton type="button" aria-pressed={menu === "fight"} onClick={() => setMenu("fight")}>⚔ Fight</FishingActionButton>
+          <FishingActionButton type="button" aria-pressed={menu === "mercy"} onClick={() => setMenu("mercy")}>♥ Mercy</FishingActionButton>
+          <FishingActionButton type="button" aria-pressed={menu === "investigate"} onClick={() => setMenu("investigate")}>⌕ Investigate</FishingActionButton>
+          <FishingActionButton type="button" onClick={flee}>Flee</FishingActionButton>
+        </div>
+        {menu === "fight" ? <><FishingActionForm className={styles.combat} onSubmit={fight}>
           <label>Damage dealt
             <input type="number" min="0" step="1" required placeholder="0 for a miss"
               value={damage} onChange={e => setDamage(e.target.value)} />
           </label>
-          <button className={styles.cast} type="submit" disabled={pending}>Fight</button>
-          <button className={styles.flee} type="button" onClick={flee}>Flee</button>
-        </form>
-        <small>All attacks are in range, including area effects. Enter damage after defenses.</small>
-        <div aria-live="polite">
-          {latest && <>
-            <h3>Turn {turns.length} · You dealt {latest.damage} damage{latest.target}</h3>
-            <p>{latest.action}</p>
-            {latest.legendary && <p><strong>Legendary action · </strong>{latest.legendary}</p>}
-            {latest.saves.map((save, i) => <div className={styles.hitCheck} key={"save-" + turns.length + "-" + i}>
-              <strong>{save.text}</strong>
-              {save.detail && <p>{save.detail}</p>}
-              {save.result ? <p>{save.result}</p> : <div role="group" aria-label={save.text}>
-                {save.total ? "Save for half damage, rounded down." : "Save to avoid the effect."}
-                <button onClick={() => answerSave(i, true)}>Save</button>
-                <button onClick={() => answerSave(i, false)}>Fail</button>
-              </div>}
-            </div>)}
-            {latest.rolls.map((roll, i) => <div className={styles.hitCheck} key={turns.length + "-" + i}>
-              <strong>{roll.text}</strong>
-              {roll.result ? <span> · {roll.result}</span> :
-                <div role="group" aria-label={roll.text}>
-                  Does a {roll.total} hit you?
-                  <button onClick={() => answer(i, "Hit")}>Hit</button>
-                  <button onClick={() => answer(i, "Miss")}>Miss</button>
-                </div>}
-            </div>)}
-          </>}
-        </div>
-        {turns.length > 1 && <details><summary>Earlier turns</summary>
-          {turns.slice(1).map((turn, i) => <p key={turns.length - i}>
-            Turn {turns.length - i - 1} · You dealt {turn.damage} damage{turn.target}. {turn.action} {turn.legendary}
-            {turn.saves.map(save => <span key={save.text}><br />{save.text} · {save.result}</span>)}
-            {turn.rolls.map(roll => <span key={roll.text}><br />{roll.text} · {roll.result}</span>)}
-          </p>)}
-        </details>}
+          <FishingActionButton className={styles.cast} type="submit" disabled={pending}>Fight</FishingActionButton>
+        </FishingActionForm>
+        <small>All attacks are in range, including area effects. Enter damage after defenses.</small></> : menu === "investigate" ? <FishingActionForm className={styles.mercy} onSubmit={investigate}>
+          <p>Investigate {group[target].enemy.name} · DC {10 + Math.floor(group[target].enemy.cr / 2)}. Enter your investigation check total. This uses your turn.</p>
+          <label>Check total <input type="number" step="1" value={investigationRoll} onChange={e => setInvestigationRoll(e.target.value)} /></label>
+          <FishingActionButton type="submit" disabled={!!pending || investigationRoll.trim() === ""}>Investigate</FishingActionButton>
+        </FishingActionForm> : <div className={styles.mercy}>
+          <p>Choose an action, then roll the listed skill and enter your total including modifiers. The creature’s reaction is a mystery.</p>
+          {mercyOptions(group[target].enemy.name).map((option, i) => <FishingActionButton key={option.label} type="button" aria-pressed={mercyChoice === i} disabled={!!pending} onClick={() => { setMercyChoice(i); setMercyRoll(""); setHasMercyCost(false); }}>{option.label} · {option.skill}{option.cost ? " · costs " + option.cost : ""}</FishingActionButton>)}
+          {mercyChoice !== undefined && <FishingActionForm onSubmit={event => { event.preventDefault(); showMercy(mercyOptions(group[target].enemy.name)[mercyChoice]); }}>
+            <label>{mercyOptions(group[target].enemy.name)[mercyChoice].skill} total <input type="number" step="1" required value={mercyRoll} onChange={e => setMercyRoll(e.target.value)} /></label>
+            {mercyOptions(group[target].enemy.name)[mercyChoice].cost && <p><label>
+              <input type="checkbox" checked={hasMercyCost} onChange={e => setHasMercyCost(e.target.checked)} /> I have and will use {mercyOptions(group[target].enemy.name)[mercyChoice].cost}.
+            </label><br /><small>Track this resource on your character sheet.</small></p>}
+            <FishingActionButton type="submit" disabled={!!pending || mercyRoll.trim() === "" || (!!mercyOptions(group[target].enemy.name)[mercyChoice].cost && !hasMercyCost)}>Attempt mercy</FishingActionButton>
+          </FishingActionForm>}
+        </div>}
+        {mercyMessage && <p role="status">{mercyMessage}</p>}
+        {investigationMessage && <p role="status">{investigationMessage}</p>}
+        {investigated[target] && <details className={styles.stats}><summary>{group[target].enemy.name} stat block</summary><StatBlock enemy={group[target].enemy} /></details>}
+        {latest && <BattleResponse key={turnNumber} turn={latest} number={turnNumber} answer={answer} answerSave={answerSave} />}
+        <BattleHistory turns={turns} turnNumber={turnNumber} />
       </> : <>
-        <h2>Victory!</h2>
-        {!loot.length && <p>No loot from swarm crabs.</p>}
+        <h2>{group.every(member => member.spared) ? "Spared!" : "Victory!"}</h2>
+        {mercyMessage && <p>{mercyMessage}</p>}
+        {coins > 0 && <p>Mercy reward: {coins} coins.</p>}
+        {!loot.length && <p>{group.every(member => member.enemy.name === "Crab Swarm" && !member.spared) ? "No loot from swarm crabs." : "No loot was dropped."}</p>}
         {loot.map(({ item, shop }, i) => <details key={i}>
           <summary>{item.rarity} · {item.name}</summary>
           <p>{shop}</p><p>{item.description}</p>
         </details>)}
-        <CastButton cast={cast} />
+        <FishingMethods cast={cast} />
       </>}
     </article>
-    <details className={styles.stats}><summary>Stat block</summary><StatBlock enemy={group[target].enemy} /></details>
   </>;
 }
 
@@ -157,6 +219,10 @@ function StatBlock({ enemy }: { enemy: Enemy }) {
 }
 
 export function Fishing({ onBack }: { onBack: () => void }) {
+  const [attempt, setAttempt] = useState(0);
+  const [battleFinished, setBattleFinished] = useState(false);
+  const finishBattle = useCallback(() => setBattleFinished(true), []);
+  const waterControl = useRef<HTMLButtonElement>(null);
   const [catchInfo, setCatch] = useState<Catch>();
   const [bobberIndex, setBobberIndex] = useState(-1);
   const [phase, setPhase] = useState<"ready" | "playing" | "landed" | "lost" | "fled">("ready");
@@ -167,18 +233,24 @@ export function Fishing({ onBack }: { onBack: () => void }) {
   const fill = useRef<HTMLSpanElement>(null);
   const percent = useRef<HTMLSpanElement>(null);
 
-  function cast() {
+  function cast(method: FishingMethod = "cast") {
+    setAttempt(value => value + 1);
+    setBattleFinished(false);
     held.current = false;
     round.current = startRound();
-    setCatch(hook());
+    setCatch(hook(Math.random(), method));
     setBobberIndex(index => (index + 1) % bobbers.length);
-    setPhase("playing");
+    setPhase(method === "cast" ? "playing" : "landed");
   }
   function lift() {
     if (!held.current) round.current.velocity = Math.min(-32, round.current.velocity);
     held.current = true;
   }
   function release() { held.current = false; }
+
+  useLayoutEffect(() => {
+    if (phase === "playing") waterControl.current?.focus({ preventScroll: true });
+  }, [phase]);
 
   useEffect(() => {
     if (phase !== "playing" || !catchInfo) return;
@@ -222,14 +294,15 @@ export function Fishing({ onBack }: { onBack: () => void }) {
   const playing = phase === "playing";
   const landed = phase === "landed" ? catchInfo : undefined;
   const reward = landed?.reward;
-  return <main className={styles.page}>
+  const inBattle = !!landed?.enemy && !battleFinished;
+  return <main className={styles.page} data-battle={inBattle ? "active" : "inactive"}>
     <BackButton onClick={onBack} />
-    <section className={styles.panel}>
+    <FishingActions><section className={styles.panel}>
       <div className={styles.kicker}>Other / Fishing</div>
       <h1 aria-live="polite">{playing ? "Fish on!" : landed?.name ?? (phase === "lost" ? "It got away!" : "Fishing")}</h1>
       {playing ? <>
         <p>Keep the fish inside the glowing band until the meter fills.</p>
-        <button className={styles.water} aria-label="Lift bobber" autoFocus
+        <button type="button" ref={waterControl} data-live-control className={styles.water} aria-label="Lift bobber"
           onClick={event => event.stopPropagation()}
           onPointerDown={e => {
             if (!e.isPrimary || e.button !== 0) return;
@@ -255,22 +328,30 @@ export function Fishing({ onBack }: { onBack: () => void }) {
         </button>
         <p>Tap or hold to lift the bobber · Release to sink · Space also works</p>
       </> : <>
-        <img className={styles.portrait} src={landed?.image ?? mystery} alt="" />
+        <div className={styles.showcase} data-tier={landed?.tier ?? "Unknown"}>
+          <img className={styles.portrait} src={landed?.image ?? mystery} alt="" />
+        </div>
         {landed ? <div className={styles.kicker}>{landed.tier}</div> :
           <p>Tap or hold to lift the bobber. Release to sink. Keep the fish in the band to reel it in.</p>}
         {landed?.message && <p role="status">{landed.message}</p>}
-        {!landed?.enemy && <Terrarium caught={landed} />}
+        {!landed?.enemy && <Terrarium key={attempt} caught={landed} />}
         {reward && <article className={styles.stats}>
           <div className={styles.kicker}>Legendary · {reward.shop}</div>
           <h2>{reward.item.name}</h2>
           <p>{reward.item.description}</p>
         </article>}
         {landed?.enemy
-          ? <Battle enemy={landed.enemy} flee={() => setPhase("fled")} cast={cast} />
-          : <CastButton cast={cast} first={phase === "ready"} />}
-        <p className={styles.odds}>Common 53% · Surprise 5% · Rare 23% · Fight 12% · Legendary 6% · Mythic 1%</p>
+          ? <Battle key={attempt} enemy={landed.enemy} flee={() => setPhase("fled")} cast={cast} onComplete={finishBattle} />
+          : <FishingMethods cast={cast} first={phase === "ready"} />}
+        <p className={styles.odds}>Options unlock after one second. Only casting uses the bobber minigame.</p>
+        <details className={styles.stats}><summary>Fishing odds</summary>
+          <p>Cast: Common 53% · Surprise 5% · Rare 23% · Fight 12% · Legendary 6% · Mythic 1%</p>
+          <p>Rock: Nothing 80% · Common 19% · Rare 1%</p>
+          <p>Dynamite: Common 38% · Surprise 20% · Rare 23% · Fight 12% · Legendary 6% · Mythic 1%</p>
+          <p>Spell: Common 33% · Surprise 7% · Rare 26.5% · Fight 24% · Legendary 8% · Mythic 1.5%</p>
+        </details>
         <small>A Mythic Mystery Box contains one legendary shop item.</small>
       </>}
-    </section>
+    </section></FishingActions>
   </main>;
 }

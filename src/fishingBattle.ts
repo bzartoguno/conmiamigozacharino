@@ -3,7 +3,7 @@ import { itemsOfRarity, victoryLoot } from "./fishingGame";
 import { tribeWillsWeapons } from "./New Inventory/tribeWillsWeapons";
 
 export function fighter(enemy: Enemy) {
-  return { enemy: equip(enemy), hp: enemy.hp, charged: true };
+  return { enemy: equip(enemy), hp: enemy.hp, charged: true, spared: false };
 }
 type Fighter = ReturnType<typeof fighter>;
 
@@ -21,7 +21,7 @@ export function applyDamage(group: Fighter[], target: number, damage: number) {
   }
   if (!victim.hp) return next;
   const crossed = (fraction: number) => before >= victim.enemy.hp * fraction && victim.hp < victim.enemy.hp * fraction;
-  if (victim.enemy.name === swarm.name && crossed(.5)) next.push(fighter(swarm));
+  if (victim.enemy.name === swarm.name && damage > 0 && victim.hp < victim.enemy.hp / 2) next.push(fighter(swarm));
   if (victim.enemy.name === "Queen Crab") {
     for (const threshold of [.75, .5, .25]) {
       if (!crossed(threshold)) continue;
@@ -31,9 +31,9 @@ export function applyDamage(group: Fighter[], target: number, damage: number) {
   return next;
 }
 
-export function counterattack(group: Fighter[], target: number, damage: number) {
+export function counterattack(group: Fighter[], target: number, damage: number, skipTarget = false) {
   const turns = group.flatMap(({ enemy, hp, charged }, i) => {
-    if (!hp) return [];
+    if (!hp || (skipTarget && i === target)) return [];
     const turn = enemyTurn(enemy, hp, charged, damage);
     group[i].charged = turn.charged;
     if (group.length > 1) {
@@ -44,6 +44,7 @@ export function counterattack(group: Fighter[], target: number, damage: number) 
     return [turn];
   });
   return {
+    playerAction: `You dealt ${damage} damage${group.length > 1 ? " to #" + (target + 1) + " " + group[target].enemy.name : ""}.`,
     damage, target: group.length > 1 ? " to #" + (target + 1) + " " + group[target].enemy.name : "",
     action: turns.map(turn => turn.action).join(" "),
     legendary: turns.map(turn => turn.legendary).filter(Boolean).join(" "),
@@ -63,7 +64,8 @@ function drops(enemy: Enemy): ReturnType<typeof victoryLoot> {
 
 export function battleLoot(group: Fighter[]) {
   const royal = group[0].enemy.name === "Queen Crab";
-  return group.flatMap(({ enemy }, i) => {
+  return group.flatMap(({ enemy, spared }, i) => {
+    if (spared) return [];
     const items = drops(enemy);
     return royal && i > 0 ? [...items, ...items] : items;
   });

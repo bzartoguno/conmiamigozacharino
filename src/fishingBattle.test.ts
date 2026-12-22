@@ -4,17 +4,19 @@ import { encounters, rollDamage } from "./fishingEncounters";
 const crab = (name: string) => fighter(encounters.find(e => e.name === name)!);
 afterEach(() => { jest.restoreAllMocks(); });
 
-test("swarm crabs each summon once below half and can be finished off", () => {
+test("swarm crabs keep summoning on every surviving damaging hit below half HP", () => {
   let group = applyDamage([crab("Crab Swarm")], 0, 6);
   expect(group).toHaveLength(1);
   group = applyDamage(group, 0, 1);
   group = applyDamage(group, 0, 1);
   group = applyDamage(group, 1, 7);
-  expect(group.map(f => f.hp)).toEqual([4,5,12]);
+  expect(group.map(f => f.hp)).toEqual([4,5,12,12]);
+  group = applyDamage(group, 0, 0);
+  expect(group).toHaveLength(4);
   const turn = counterattack(group, 1, 7);
-  expect(turn.rolls.map(r => r.attack.damage)).toEqual(Array(3).fill("1d6 piercing"));
-  for (let i = 0; i < 3; i++) group = applyDamage(group, i, 12);
-  expect(group.map(f => f.hp)).toEqual([0,0,0]);
+  expect(turn.rolls.map(r => r.attack.damage)).toEqual(Array(4).fill("1d6 piercing"));
+  for (let i = 0; i < 4; i++) group = applyDamage(group, i, 12);
+  expect(group.map(f => f.hp)).toEqual([0,0,0,0]);
   expect(battleLoot(group)).toEqual([]);
 });
 
@@ -61,4 +63,12 @@ test("non-crab victories award progressively higher rarity loot", () => {
   ];
   const enemies = encounters.filter(e => !e.name.includes("Crab")).sort((a,b) => a.cr - b.cr);
   expect(enemies.map(e => battleLoot([fighter(e)]).map(d => d.item.rarity?.[0]))).toEqual(expected);
+});
+
+test("mercy pauses only its target, while other living enemies still attack", () => {
+  const group = [crab("Queen Crab"), crab("Crab Swarm")];
+  const response = counterattack(group, 0, 0, true);
+  expect(response.action).not.toContain("Queen Crab");
+  expect(response.action).toContain("Crab Swarm");
+  expect(group[0].charged).toBe(true);
 });
